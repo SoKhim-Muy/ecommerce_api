@@ -1,0 +1,71 @@
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+class EcommerceApiTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_customer_can_register_and_login(): void
+    {
+        $response = $this->postJson('/api/v1/auth/register', [
+            'name' => 'Alice Customer',
+            'email' => 'alice@example.com',
+            'password' => 'password123',
+            'password_confirmation' => 'password123',
+            'role' => 'customer',
+        ]);
+
+        $response->assertStatus(201)
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('data.user.email', 'alice@example.com');
+
+        $login = $this->postJson('/api/v1/auth/login', [
+            'email' => 'alice@example.com',
+            'password' => 'password123',
+        ]);
+
+        $login->assertStatus(200)
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('data.user.email', 'alice@example.com');
+    }
+
+    public function test_categories_index_returns_paginated_data(): void
+    {
+        $this->seed();
+
+        $response = $this->getJson('/api/v1/categories');
+
+        $response->assertStatus(200)
+            ->assertJsonPath('success', true)
+            ->assertJsonStructure([
+                'data' => [
+                    '*' => [
+                        'id', 'name', 'slug'
+                    ]
+                ],
+                'meta'
+            ]);
+    }
+
+    public function test_products_listing_supports_filtering(): void
+    {
+        $this->seed();
+
+        $response = $this->getJson('/api/v1/products?category_id=1&featured=true&sort=latest');
+
+        $response->assertStatus(200)
+            ->assertJsonPath('success', true)
+            ->assertJsonStructure([
+                'data' => [
+                    '*' => [
+                        'id', 'name', 'price'
+                    ]
+                ],
+                'meta'
+            ]);
+    }
+}
