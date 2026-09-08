@@ -12,16 +12,22 @@ class Address extends Model
 
     protected $fillable = [
         'user_id',
-        'name',
+        'recipient_name',
         'phone',
-        'address_line1',
-        'address_line2',
+        'address_line_1',
+        'address_line_2',
         'city',
-        'state',
-        'country',
+        'province',
         'postal_code',
         'is_default',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'is_default' => 'boolean',
+        ];
+    }
 
     public function user(): BelongsTo
     {

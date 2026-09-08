@@ -9,6 +9,15 @@ class EcommerceApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_home_page_displays_api_explorer(): void
+    {
+        $response = $this->get('/');
+
+        $response->assertOk()
+            ->assertSee('E-Commerce REST API Explorer')
+            ->assertSee('/api/v1/auth/login');
+    }
+
     public function test_customer_can_register_and_login(): void
     {
         $response = $this->postJson('/api/v1/auth/register', [

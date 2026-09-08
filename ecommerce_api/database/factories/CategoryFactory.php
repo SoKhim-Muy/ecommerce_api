@@ -2,25 +2,23 @@
 
 namespace Database\Factories;
 
-use App\Models\Category;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Category>
+ */
 class CategoryFactory extends Factory
 {
-    protected $model = Category::class;
-
     public function definition(): array
     {
-        $name = $this->faker->unique()->randomElement([
-            'Electronics', 'Mobile Phones', 'Laptops', 'Fashion', 'Shoes', 'Beauty', 'Home & Kitchen', 'Sports', 'Books', 'Accessories'
-        ]);
+        $name = fake()->unique()->words(2, true);
 
         return [
-            'name' => $name,
+            'name' => ucfirst($name),
             'slug' => Str::slug($name),
-            'description' => $this->faker->sentence(),
-            'image' => 'https://placehold.co/600x400',
+            'description' => fake()->sentence(),
+            'image' => 'https://picsum.photos/seed/' . Str::slug($name) . '/400/400',
             'status' => 'active',
         ];
     }

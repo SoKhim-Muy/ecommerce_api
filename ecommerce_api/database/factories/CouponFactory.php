@@ -2,24 +2,29 @@
 
 namespace Database\Factories;
 
-use App\Models\Coupon;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Illuminate\Support\Str;
 
+/**
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\Coupon>
+ */
 class CouponFactory extends Factory
 {
-    protected $model = Coupon::class;
-
     public function definition(): array
     {
+        $type = fake()->randomElement(['percentage', 'fixed']);
+        $value = $type === 'percentage' ? fake()->numberBetween(5, 30) : fake()->numberBetween(5, 50);
+
         return [
-            'code' => strtoupper($this->faker->bothify('SAVE##')),
-            'type' => $this->faker->randomElement(['percentage', 'fixed']),
-            'value' => $this->faker->numberBetween(5, 25),
-            'minimum_order_amount' => 40,
-            'maximum_discount' => 20,
-            'start_date' => now(),
-            'end_date' => now()->addMonth(),
-            'usage_limit' => 50,
+            'code' => strtoupper(fake()->unique()->lexify('PROMO-????')),
+            'type' => $type,
+            'value' => $value,
+            'minimum_order_amount' => fake()->randomElement([20.00, 50.00, 100.00]),
+            'maximum_discount' => $type === 'percentage' ? 50.00 : null,
+            'start_date' => now()->subDays(5),
+            'end_date' => now()->addDays(30),
+            'usage_limit' => fake()->numberBetween(50, 500),
+            'times_used' => fake()->numberBetween(0, 20),
             'status' => 'active',
         ];
     }

@@ -10,7 +10,24 @@ class OrderItem extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['order_id', 'product_id', 'quantity', 'unit_price', 'total'];
+    protected $fillable = [
+        'order_id',
+        'product_id',
+        'vendor_id',
+        'product_name',
+        'unit_price',
+        'quantity',
+        'total_price',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'unit_price' => 'decimal:2',
+            'quantity' => 'integer',
+            'total_price' => 'decimal:2',
+        ];
+    }
 
     public function order(): BelongsTo
     {
@@ -20,5 +37,10 @@ class OrderItem extends Model
     public function product(): BelongsTo
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function vendor(): BelongsTo
+    {
+        return $this->belongsTo(Vendor::class);
     }
 }

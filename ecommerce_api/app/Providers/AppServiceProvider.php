@@ -19,6 +19,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // Register API request logging middleware in the 'api' group if router is available
+        if ($this->app->has('router')) {
+            $router = $this->app->get('router');
+            $router->pushMiddlewareToGroup('api', \App\Http\Middleware\LogApiRequests::class);
+        }
     }
 }

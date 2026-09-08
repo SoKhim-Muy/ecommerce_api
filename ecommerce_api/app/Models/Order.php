@@ -13,21 +13,39 @@ class Order extends Model
     use HasFactory;
 
     protected $fillable = [
+        'order_number',
         'user_id',
+        'coupon_id',
         'status',
         'subtotal',
-        'discount',
-        'tax',
-        'shipping',
-        'total',
-        'payment_method',
-        'payment_status',
-        'coupon_code',
+        'discount_amount',
+        'tax_amount',
+        'shipping_amount',
+        'grand_total',
+        'shipping_address',
+        'notes',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'subtotal' => 'decimal:2',
+            'discount_amount' => 'decimal:2',
+            'tax_amount' => 'decimal:2',
+            'shipping_amount' => 'decimal:2',
+            'grand_total' => 'decimal:2',
+            'shipping_address' => 'array',
+        ];
+    }
 
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(User::class, 'user_id');
+    }
+
+    public function coupon(): BelongsTo
+    {
+        return $this->belongsTo(Coupon::class);
     }
 
     public function items(): HasMany
@@ -38,5 +56,10 @@ class Order extends Model
     public function payment(): HasOne
     {
         return $this->hasOne(Payment::class);
+    }
+
+    public function canBeCancelled(): bool
+    {
+        return in_array($this->status, ['pending', 'confirmed'], true);
     }
 }
