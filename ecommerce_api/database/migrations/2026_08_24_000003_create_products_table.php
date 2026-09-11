@@ -20,8 +20,10 @@ return new class extends Migration
             $table->decimal('discount_price', 12, 2)->nullable();
             $table->unsignedInteger('stock')->default(0);
             $table->string('image')->nullable();
+            $table->boolean('is_featured')->default(false);
+            $table->decimal('average_rating', 3, 2)->default(0);
+            $table->unsignedInteger('reviews_count')->default(0);
             $table->enum('status', ['active', 'inactive'])->default('active');
-            $table->boolean('featured')->default(false);
             $table->timestamps();
         });
     }

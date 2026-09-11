@@ -12,9 +12,11 @@ return new class extends Migration
             $table->id();
             $table->foreignId('order_id')->constrained()->cascadeOnDelete();
             $table->foreignId('product_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('vendor_id')->constrained()->cascadeOnDelete();
+            $table->string('product_name');
             $table->unsignedInteger('quantity')->default(1);
             $table->decimal('unit_price', 12, 2)->default(0);
-            $table->decimal('total', 12, 2)->default(0);
+            $table->decimal('total_price', 12, 2)->default(0);
             $table->timestamps();
         });
     }

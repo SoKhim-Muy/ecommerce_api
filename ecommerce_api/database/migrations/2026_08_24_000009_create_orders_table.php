@@ -10,16 +10,45 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->enum('status', ['pending', 'confirmed', 'processing', 'shipped', 'delivered', 'cancelled', 'refunded'])->default('pending');
+
+            // Order number
+            $table->string('order_number')->unique();
+
+            // Customer
+            $table->foreignId('user_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
+
+            // Coupon
+            $table->foreignId('coupon_id')
+                ->nullable()
+                ->constrained('coupons')
+                ->nullOnDelete();
+
+            // Order status
+            $table->enum('status', [
+                'pending',
+                'confirmed',
+                'processing',
+                'shipped',
+                'delivered',
+                'cancelled',
+                'refunded',
+            ])->default('pending');
+
+            // Amounts
             $table->decimal('subtotal', 12, 2)->default(0);
-            $table->decimal('discount', 12, 2)->default(0);
-            $table->decimal('tax', 12, 2)->default(0);
-            $table->decimal('shipping', 12, 2)->default(0);
-            $table->decimal('total', 12, 2)->default(0);
-            $table->enum('payment_method', ['cash_on_delivery', 'demo_card', 'bank_transfer'])->default('cash_on_delivery');
-            $table->enum('payment_status', ['pending', 'paid', 'failed', 'refunded'])->default('pending');
-            $table->string('coupon_code')->nullable();
+            $table->decimal('discount_amount', 12, 2)->default(0);
+            $table->decimal('tax_amount', 12, 2)->default(0);
+            $table->decimal('shipping_amount', 12, 2)->default(0);
+            $table->decimal('grand_total', 12, 2)->default(0);
+
+            // Shipping
+            $table->json('shipping_address')->nullable();
+
+            // Notes
+            $table->text('notes')->nullable();
+
             $table->timestamps();
         });
     }

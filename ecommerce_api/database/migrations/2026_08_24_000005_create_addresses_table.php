@@ -11,13 +11,12 @@ return new class extends Migration
         Schema::create('addresses', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('name');
+            $table->string('recipient_name');
             $table->string('phone');
-            $table->text('address_line1');
-            $table->text('address_line2')->nullable();
+            $table->text('address_line_1');
+            $table->text('address_line_2')->nullable();
             $table->string('city');
-            $table->string('state')->nullable();
-            $table->string('country');
+            $table->string('province');
             $table->string('postal_code')->nullable();
             $table->boolean('is_default')->default(false);
             $table->timestamps();
