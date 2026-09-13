@@ -1,45 +1,29 @@
-# E-Commerce Flutter App — UI Reference Build
+# E-Commerce Mobile
 
-This project is a Flutter implementation of the supplied `ecommerce_mobile.zip` UI references, wired to the Laravel API from `Untitled.zip`.
+Flutter client for the Laravel 12 e-commerce API.
 
-## 1. Create the Flutter project from scratch
+## Run with the Laravel backend
 
-If you want to reproduce the setup yourself:
-
-```bash
-flutter create ecommerce_mobile
-cd ecommerce_mobile
-```
-
-Then copy this project's `lib/` directory and `pubspec.yaml` into the new project, or use this starter directly.
-
-Install packages:
+Start Laravel first:
 
 ```bash
-flutter pub get
+cd /path/to/Untitled
+php artisan serve --host=127.0.0.1 --port=8000
 ```
 
-## 2. Run the Laravel API
-
-From the Laravel project:
+Then verify the API from the Mac:
 
 ```bash
-composer install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate:fresh --seed
-php artisan serve
+curl http://127.0.0.1:8000/api/v1/settings
 ```
 
-The API is documented as:
+Expected: JSON with `success: true`.
 
-```text
-http://localhost:8000/api/v1
+### iOS Simulator
+
+```bash
+flutter run --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1
 ```
-
-## 3. Configure the API URL
-
-The Flutter app reads `API_BASE_URL` using `--dart-define`.
 
 ### Android Emulator
 
@@ -47,111 +31,30 @@ The Flutter app reads `API_BASE_URL` using `--dart-define`.
 flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
 ```
 
-### iOS Simulator / Flutter desktop / Web
+### Physical phone
+
+Use your Mac's LAN IP, for example:
 
 ```bash
-flutter run --dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1
+flutter run --dart-define=API_BASE_URL=http://192.168.1.10:8000/api/v1
 ```
 
-### Physical Android/iPhone
+Also start Laravel with `--host=0.0.0.0` for a physical device.
 
-Use the computer's LAN IP, for example:
+## Seeded login
 
-```bash
-flutter run --dart-define=API_BASE_URL=http://192.168.1.20:8000/api/v1
-```
+After running the Laravel migrations/seeders, the seeded accounts use:
 
-Make sure the phone and computer are on the same network and the Laravel server is reachable from the phone.
+- `admin@ecommerce.test` / `password`
+- `rithy.sok@example.com` / `password`
+- `kalyan.keo@example.com` / `password`
+- vendor accounts from the Laravel seeder / `password`
 
-## 4. Demo customer login
+## Authentication fixes in this build
 
-The Laravel seed data includes:
-
-- Email: `rithy.sok@example.com`
-- Password: `password`
-
-## 5. UI flow implemented
-
-The reference screens are represented by:
-
-- Splash
-- Login / Register
-- Home
-- Categories
-- Product listing
-- Product detail
-- Cart
-- Checkout
-- My Orders
-- Wishlist
-- Profile
-- Search
-- Reviews
-
-The main navigation and orange visual language follow the supplied screenshots: white surfaces, rounded cards, orange CTA buttons, compact bottom navigation, Plus Jakarta Sans, and light gray borders/backgrounds.
-
-## 6. Project structure
-
-```text
-lib/
-  core/
-    constants/
-    theme/
-    widgets/
-  models/
-  providers/
-  screens/
-    auth/
-    cart/
-    categories/
-    checkout/
-    home/
-    orders/
-    products/
-    profile/
-    reviews/
-    search/
-    splash/
-    wishlist/
-  services/
-  widgets/
-  main.dart
-```
-
-## 7. API integration
-
-`lib/services/api_service.dart` contains the HTTP client for:
-
-- authentication
-- settings / banners
-- categories
-- products / search
-- cart
-- wishlist
-- addresses
-- orders
-- reviews
-
-`AuthProvider` persists the Sanctum token with `shared_preferences`, while `CartProvider` keeps cart state and synchronizes with the backend when authenticated.
-
-## 8. Reference screenshots
-
-The original supplied screenshots are included under:
-
-```text
-design_reference/
-```
-
-They are there as visual targets while adjusting spacing, typography, colors, and component sizes.
-
-## Important
-
-I could not run `flutter analyze` or `flutter run` in this environment because the Flutter SDK is not installed here. The starter is based on the Flutter project already included in the supplied backend archive and has been renamed/configured as `ecommerce_mobile`.
-
-Recommended first commands on your machine:
-
-```bash
-flutter pub get
-flutter analyze
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/api/v1
-```
+- Android INTERNET permission is enabled.
+- Android local HTTP is allowed for development.
+- iOS local HTTP is allowed for development.
+- Vendor registration now sends the required `shop_name`.
+- Registration password validation matches the backend's 8-character minimum.
+- API errors now surface Laravel validation messages instead of hiding them.

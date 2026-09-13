@@ -18,6 +18,30 @@ class AuthController extends Controller
 {
     use ApiResponse;
 
+    /**
+     * Helper response method to prevent undefined method errors
+     */
+    protected function success($data = null, string $message = 'Success', int $code = 200): JsonResponse
+    {
+        return response()->json([
+            'status' => true,
+            'message' => $message,
+            'data' => $data,
+        ], $code);
+    }
+
+    /**
+     * Helper error response method
+     */
+    protected function error(string $message = 'Error', int $code = 400, $data = null): JsonResponse
+    {
+        return response()->json([
+            'status' => false,
+            'message' => $message,
+            'data' => $data,
+        ], $code);
+    }
+
     public function register(RegisterRequest $request): JsonResponse
     {
         $validated = $request->validated();
@@ -75,6 +99,40 @@ class AuthController extends Controller
             'access_token' => $token,
             'token_type' => 'Bearer',
         ], 'Logged in successfully');
+    }
+
+    /**
+     * Handle Google OAuth Login Callback
+     */
+    public function googleCallback(Request $request): JsonResponse
+    {
+        $request->validate([
+            'email' => 'required|email',
+            'name' => 'required|string',
+            'google_id' => 'nullable|string',
+        ]);
+
+        $user = User::firstOrCreate(
+            ['email' => $request->email],
+            [
+                'name' => $request->name,
+                'password' => Hash::make(Str::random(24)),
+                'role' => 'customer',
+                'status' => 'active',
+            ]
+        );
+
+        if ($user->status !== 'active') {
+            return $this->error('Your account is ' . $user->status . '.', 403);
+        }
+
+        $token = $user->createToken('google_auth_token')->plainTextToken;
+
+        return $this->success([
+            'user' => new UserResource($user->load('vendor')),
+            'access_token' => $token,
+            'token_type' => 'Bearer',
+        ], 'Logged in with Google successfully');
     }
 
     public function logout(Request $request): JsonResponse

@@ -1,6 +1,8 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">\n    <uses-permission android:name="android.permission.INTERNET"/>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="E-Commerce"
+        android:usesCleartextTraffic="true"
+        android:label="E-Commerce Mobile"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

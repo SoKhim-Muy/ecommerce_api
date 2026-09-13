@@ -6,12 +6,12 @@ import 'package:ecommerce_mobile/providers/auth_provider.dart';
 import 'package:ecommerce_mobile/screens/auth/login_screen.dart';
 
 void main() {
-  testWidgets('LoginScreen renders Welcome Back heading and Login button', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('LoginScreen renders Welcome Back heading and Login button', (WidgetTester tester) async {
     await tester.pumpWidget(
       MultiProvider(
-        providers: [ChangeNotifierProvider(create: (_) => AuthProvider())],
+        providers: [
+          ChangeNotifierProvider(create: (_) => AuthProvider()),
+        ],
         child: MaterialApp(
           theme: AppTheme.lightTheme,
           home: const LoginScreen(),

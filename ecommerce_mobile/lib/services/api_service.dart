@@ -51,9 +51,9 @@ class ApiService {
         }),
       );
 
-      final Map<String, dynamic> body = jsonDecode(response.body);
+      final body = _decodeJsonObject(response.body);
 
-      if (response.statusCode == 200 && body['success'] == true) {
+      if (response.statusCode == 200 && body['status'] == true) {
         return ApiResponse(
           success: true,
           message: body['message'] ?? 'Login successful',
@@ -63,7 +63,7 @@ class ApiService {
       } else {
         return ApiResponse(
           success: false,
-          message: body['message'] ?? 'Invalid email or password',
+          message: _errorMessage(body, 'Invalid email or password'),
           statusCode: response.statusCode,
         );
       }
@@ -84,6 +84,7 @@ class ApiService {
     required String passwordConfirmation,
     String? phone,
     String role = 'customer',
+    String? shopName,
   }) async {
     try {
       final url = Uri.parse('${ApiConstants.baseUrl}${ApiConstants.registerEndpoint}');
@@ -97,12 +98,13 @@ class ApiService {
           'password_confirmation': passwordConfirmation,
           'phone': phone,
           'role': role,
+          if (shopName != null && shopName.isNotEmpty) 'shop_name': shopName,
         }),
       );
 
-      final Map<String, dynamic> body = jsonDecode(response.body);
+      final body = _decodeJsonObject(response.body);
 
-      if ((response.statusCode == 200 || response.statusCode == 201) && body['success'] == true) {
+      if ((response.statusCode == 200 || response.statusCode == 201) && body['status'] == true) {
         return ApiResponse(
           success: true,
           message: body['message'] ?? 'Registration successful',
@@ -112,7 +114,7 @@ class ApiService {
       } else {
         return ApiResponse(
           success: false,
-          message: body['message'] ?? 'Validation error during registration',
+          message: _errorMessage(body, 'Validation error during registration'),
           statusCode: response.statusCode,
         );
       }
@@ -136,7 +138,7 @@ class ApiService {
 
       final Map<String, dynamic> body = jsonDecode(response.body);
 
-      if (response.statusCode == 200 && body['success'] == true) {
+      if (response.statusCode == 200 && body['status'] == true) {
         return ApiResponse(
           success: true,
           message: body['message'] ?? 'Profile retrieved',
@@ -177,7 +179,7 @@ class ApiService {
       final response = await _client.get(url, headers: _getHeaders());
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        if (body['success'] == true) {
+        if (body['status'] == true) {
           return body['data'] ?? {};
         }
       }
@@ -192,7 +194,7 @@ class ApiService {
       final response = await _client.get(url, headers: _getHeaders());
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        if (body['success'] == true && body['data'] is List) {
+        if (body['status'] == true && body['data'] is List) {
           return (body['data'] as List).map((b) => BannerModel.fromJson(b)).toList();
         }
       }
@@ -207,7 +209,7 @@ class ApiService {
       final response = await _client.get(url, headers: _getHeaders());
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        if (body['success'] == true && body['data'] is List) {
+        if (body['status'] == true && body['data'] is List) {
           return (body['data'] as List).map((c) => CategoryModel.fromJson(c)).toList();
         }
       }
@@ -259,7 +261,7 @@ class ApiService {
 
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        if (body['success'] == true && body['data'] is List) {
+        if (body['status'] == true && body['data'] is List) {
           return (body['data'] as List).map((p) => ProductModel.fromJson(p)).toList();
         }
       }
@@ -305,7 +307,7 @@ class ApiService {
       final response = await _client.get(url, headers: _getHeaders());
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        if (body['success'] == true && body['data'] != null) {
+        if (body['status'] == true && body['data'] != null) {
           return ProductModel.fromJson(body['data']);
         }
       }
@@ -327,7 +329,7 @@ class ApiService {
       );
       if (response.statusCode == 200 || response.statusCode == 201) {
         final body = jsonDecode(response.body);
-        return body['success'] == true;
+        return body['status'] == true;
       }
     } catch (_) {}
     return false;
@@ -340,7 +342,7 @@ class ApiService {
       final response = await _client.get(url, headers: _getHeaders(token));
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        if (body['success'] == true && body['data'] != null) {
+        if (body['status'] == true && body['data'] != null) {
           return body['data'];
         }
       }
@@ -361,7 +363,7 @@ class ApiService {
       );
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        return body['success'] == true;
+        return body['status'] == true;
       }
     } catch (_) {}
     return false;
@@ -374,7 +376,7 @@ class ApiService {
       final response = await _client.delete(url, headers: _getHeaders(token));
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        return body['success'] == true;
+        return body['status'] == true;
       }
     } catch (_) {}
     return false;
@@ -387,7 +389,7 @@ class ApiService {
       final response = await _client.delete(url, headers: _getHeaders(token));
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        return body['success'] == true;
+        return body['status'] == true;
       }
     } catch (_) {}
     return false;
@@ -406,7 +408,7 @@ class ApiService {
       );
       final Map<String, dynamic> body = jsonDecode(response.body);
       return ApiResponse(
-        success: response.statusCode == 200 && body['success'] == true,
+        success: response.statusCode == 200 && body['status'] == true,
         message: body['message'] ?? (response.statusCode == 200 ? 'Coupon applied' : 'Invalid coupon'),
         data: body['data'],
         statusCode: response.statusCode,
@@ -427,7 +429,7 @@ class ApiService {
       final response = await _client.delete(url, headers: _getHeaders(token));
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        return body['success'] == true;
+        return body['status'] == true;
       }
     } catch (_) {}
     return false;
@@ -461,7 +463,7 @@ class ApiService {
       final Map<String, dynamic> body = jsonDecode(response.body);
 
       return ApiResponse(
-        success: (response.statusCode == 200 || response.statusCode == 201) && body['success'] == true,
+        success: (response.statusCode == 200 || response.statusCode == 201) && body['status'] == true,
         message: body['message'] ?? (response.statusCode == 201 ? 'Order placed successfully!' : 'Order failed'),
         data: body['data'],
         statusCode: response.statusCode,
@@ -487,7 +489,7 @@ class ApiService {
       final response = await _client.get(url, headers: _getHeaders(token));
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        if (body['success'] == true) {
+        if (body['status'] == true) {
           if (body['data'] is List) {
             return List<Map<String, dynamic>>.from(body['data']);
           } else if (body['data'] is Map && body['data']['data'] is List) {
@@ -506,7 +508,7 @@ class ApiService {
       final response = await _client.post(url, headers: _getHeaders(token));
       if (response.statusCode == 200) {
         final body = jsonDecode(response.body);
-        return body['success'] == true;
+        return body['status'] == true;
       }
     } catch (_) {}
     return false;
@@ -533,7 +535,7 @@ class ApiService {
       final Map<String, dynamic> body = jsonDecode(response.body);
 
       return ApiResponse(
-        success: (response.statusCode == 200 || response.statusCode == 201) && body['success'] == true,
+        success: (response.statusCode == 200 || response.statusCode == 201) && body['status'] == true,
         message: body['message'] ?? (response.statusCode == 201 ? 'Review submitted successfully!' : 'Failed to submit review'),
         data: body['data'],
         statusCode: response.statusCode,
@@ -546,4 +548,37 @@ class ApiService {
       );
     }
   }
+  Map<String, dynamic> _decodeJsonObject(String source) {
+    try {
+      final decoded = jsonDecode(source);
+      if (decoded is Map<String, dynamic>) return decoded;
+      return {'success': false, 'message': 'Unexpected server response.'};
+    } catch (_) {
+      return {
+        'success': false,
+        'message': 'The server returned an invalid response.',
+      };
+    }
+  }
+
+  String _errorMessage(Map<String, dynamic> body, String fallback) {
+    final message = body['message'];
+    if (message is String && message.trim().isNotEmpty) return message;
+
+    final errors = body['errors'];
+    if (errors is Map) {
+      final messages = <String>[];
+      for (final value in errors.values) {
+        if (value is List) {
+          messages.addAll(value.whereType<String>());
+        } else if (value is String) {
+          messages.add(value);
+        }
+      }
+      if (messages.isNotEmpty) return messages.join('\n');
+    }
+
+    return fallback;
+  }
+
 }

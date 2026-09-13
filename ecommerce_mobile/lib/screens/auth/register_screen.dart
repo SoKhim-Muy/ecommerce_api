@@ -18,6 +18,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _shopNameController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
 
@@ -29,6 +30,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     _nameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
+    _shopNameController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
@@ -45,6 +47,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
       passwordConfirmation: _confirmPasswordController.text,
       phone: _phoneController.text.trim(),
       role: _selectedRole,
+      shopName: _selectedRole == 'vendor' ? _shopNameController.text.trim() : null,
     );
 
     if (!mounted) return;
@@ -259,6 +262,32 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ],
                         ),
 
+                        if (_selectedRole == 'vendor') ...[
+                          const SizedBox(height: 14),
+                          Text(
+                            'Shop Name',
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF1F2937),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          TextFormField(
+                            controller: _shopNameController,
+                            decoration: const InputDecoration(
+                              hintText: 'e.g. Phnom Penh Store',
+                              prefixIcon: Icon(Icons.storefront_outlined, size: 20, color: Color(0xFF9CA3AF)),
+                            ),
+                            validator: (val) {
+                              if (_selectedRole == 'vendor' && (val == null || val.trim().isEmpty)) {
+                                return 'Enter your shop name';
+                              }
+                              return null;
+                            },
+                          ),
+                        ],
+
                         const SizedBox(height: 14),
 
                         // Password
@@ -286,7 +315,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               onPressed: () => setState(() => _obscurePassword = !_obscurePassword),
                             ),
                           ),
-                          validator: (val) => val != null && val.length >= 6 ? null : 'Password must be at least 6 characters',
+                          validator: (val) => val != null && val.length >= 8 ? null : 'Password must be at least 8 characters',
                         ),
 
                         const SizedBox(height: 14),

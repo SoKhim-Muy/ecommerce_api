@@ -76,6 +76,7 @@ class AuthProvider extends ChangeNotifier {
     required String passwordConfirmation,
     String? phone,
     String role = 'customer',
+    String? shopName,
   }) async {
     _isLoading = true;
     _errorMessage = null;
@@ -88,6 +89,7 @@ class AuthProvider extends ChangeNotifier {
       passwordConfirmation: passwordConfirmation,
       phone: phone,
       role: role,
+      shopName: shopName,
     );
     _isLoading = false;
 
