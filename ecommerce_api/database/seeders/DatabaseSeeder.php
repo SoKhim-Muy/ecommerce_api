@@ -30,17 +30,19 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Create Admin User
-        $admin = User::create([
-            'name' => 'System Administrator',
-            'email' => 'admin@ecommerce.test',
-            'password' => Hash::make('password'),
-            'phone' => '+855 12 345 678',
-            'role' => 'admin',
-            'avatar' => 'https://api.dicebear.com/7.x/avataaars/svg?seed=Admin',
-            'status' => 'active',
-            'email_verified_at' => now(),
-        ]);
+        // 1. Create Admin User (safe to rerun)
+        $admin = User::firstOrCreate(
+            ['email' => 'admin@ecommerce.test'],
+            [
+                'name' => 'System Administrator',
+                'password' => Hash::make('password123'),
+                'phone' => '+855 12 345 678',
+                'role' => 'admin',
+                'avatar' => 'https://api.dicebear.com/7.x/avataaars/svg?seed=Admin',
+                'status' => 'active',
+                'email_verified_at' => now(),
+            ]
+        );
 
         // 2. Create 5 Vendors with realistic Cambodian stores
         $vendorProfiles = [
@@ -88,28 +90,32 @@ class DatabaseSeeder extends Seeder
 
         $vendors = [];
         foreach ($vendorProfiles as $vp) {
-            $vendorUser = User::create([
-                'name' => $vp['name'],
-                'email' => $vp['email'],
-                'password' => Hash::make('password'),
-                'phone' => $vp['phone'],
-                'role' => 'vendor',
-                'avatar' => 'https://api.dicebear.com/7.x/avataaars/svg?seed=' . urlencode($vp['name']),
-                'status' => 'active',
-                'email_verified_at' => now(),
-            ]);
+            $vendorUser = User::firstOrCreate(
+                ['email' => $vp['email']],
+                [
+                    'name' => $vp['name'],
+                    'password' => Hash::make('password123'),
+                    'phone' => $vp['phone'],
+                    'role' => 'vendor',
+                    'avatar' => 'https://api.dicebear.com/7.x/avataaars/svg?seed=' . urlencode($vp['name']),
+                    'status' => 'active',
+                    'email_verified_at' => now(),
+                ]
+            );
 
-            $vendor = Vendor::create([
-                'user_id' => $vendorUser->id,
-                'shop_name' => $vp['shop_name'],
-                'slug' => Str::slug($vp['shop_name']),
-                'description' => $vp['description'],
-                'logo' => 'https://picsum.photos/seed/' . Str::slug($vp['shop_name']) . '/200/200',
-                'phone' => $vp['phone'],
-                'email' => $vp['email'],
-                'address' => $vp['address'],
-                'status' => 'active',
-            ]);
+            $vendor = Vendor::firstOrCreate(
+                ['user_id' => $vendorUser->id],
+                [
+                    'shop_name' => $vp['shop_name'],
+                    'slug' => Str::slug($vp['shop_name']),
+                    'description' => $vp['description'],
+                    'logo' => 'https://picsum.photos/seed/' . Str::slug($vp['shop_name']) . '/200/200',
+                    'phone' => $vp['phone'],
+                    'email' => $vp['email'],
+                    'address' => $vp['address'],
+                    'status' => 'active',
+                ]
+            );
 
             $vendors[] = $vendor;
         }
@@ -138,28 +144,32 @@ class DatabaseSeeder extends Seeder
 
         foreach ($customerNames as $idx => $name) {
             $email = Str::slug($name, '.') . '@example.com';
-            $customer = User::create([
-                'name' => $name,
-                'email' => $email,
-                'password' => Hash::make('password'),
-                'phone' => '+855 ' . fake()->numerify('## ### ###'),
-                'role' => 'customer',
-                'avatar' => 'https://api.dicebear.com/7.x/avataaars/svg?seed=' . urlencode($name),
-                'status' => 'active',
-                'email_verified_at' => now(),
-            ]);
+            $customer = User::firstOrCreate(
+                ['email' => $email],
+                [
+                    'name' => $name,
+                    'password' => Hash::make('password123'),
+                    'phone' => '+855 ' . fake()->numerify('## ### ###'),
+                    'role' => 'customer',
+                    'avatar' => 'https://api.dicebear.com/7.x/avataaars/svg?seed=' . urlencode($name),
+                    'status' => 'active',
+                    'email_verified_at' => now(),
+                ]
+            );
 
             $loc = $khmerDistricts[$idx % count($khmerDistricts)];
-            Address::create([
-                'user_id' => $customer->id,
-                'recipient_name' => $name,
-                'phone' => $customer->phone,
-                'address_line_1' => '#' . rand(1, 199) . ', St. ' . rand(100, 599) . ', ' . $loc[0],
-                'city' => $loc[1],
-                'province' => $loc[1],
-                'postal_code' => '12' . rand(100, 999),
-                'is_default' => true,
-            ]);
+            Address::firstOrCreate(
+                ['user_id' => $customer->id],
+                [
+                    'recipient_name' => $name,
+                    'phone' => $customer->phone,
+                    'address_line_1' => '#' . rand(1, 199) . ', St. ' . rand(100, 599) . ', ' . $loc[0],
+                    'city' => $loc[1],
+                    'province' => $loc[1],
+                    'postal_code' => '12' . rand(100, 999),
+                    'is_default' => true,
+                ]
+            );
 
             $customers[] = $customer;
         }

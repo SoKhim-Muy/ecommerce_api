@@ -27,9 +27,9 @@ class CustomerOrderController extends Controller
         $perPage = min((int) $request->query('per_page', 50), 100);
         $status = $request->query('status');
 
-        $user = $request->user() ?? \App\Models\User::where('role', 'customer')->first() ?? \App\Models\User::first();
-        if (!$user) {
-            return $this->success([], 'No orders found');
+        $user = $request->user();
+        if (!$user || !$user->isCustomer()) {
+            return $this->error('Authentication required to view your orders.', [], 401);
         }
 
         $query = $user->orders()
@@ -55,9 +55,9 @@ class CustomerOrderController extends Controller
 
     public function store(CreateOrderRequest $request): JsonResponse
     {
-        $user = $request->user() ?? \App\Models\User::where('role', 'customer')->first() ?? \App\Models\User::first();
-        if (!$user) {
-            return $this->error('User account required to create order.', 401);
+        $user = $request->user();
+        if (!$user || !$user->isCustomer()) {
+            return $this->error('Authentication required to create an order.', [], 401);
         }
 
         $cart = Cart::firstOrCreate(['user_id' => $user->id]);
@@ -239,7 +239,7 @@ class CustomerOrderController extends Controller
         Gate::authorize('cancel', $order);
 
         if (!$order->canBeCancelled()) {
-            return $this->error('Order cannot be cancelled at its current status.', 422);
+            return $this->error('Order cannot be cancelled at its current status.', [], 422);
         }
 
         DB::transaction(function () use ($order) {

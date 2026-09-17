@@ -56,7 +56,8 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
       'tag': 'Bestseller',
       'rating': 4.8,
       'reviews': 125,
-      'imageUrl': 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 102,
@@ -68,7 +69,8 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
       'tag': '-10%',
       'rating': 4.6,
       'reviews': 89,
-      'imageUrl': 'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1593642632823-8f785ba67e45?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 103,
@@ -80,7 +82,8 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
       'tag': 'New',
       'rating': 4.7,
       'reviews': 64,
-      'imageUrl': 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 104,
@@ -92,7 +95,8 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
       'tag': null,
       'rating': 4.9,
       'reviews': 102,
-      'imageUrl': 'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1593642702821-c8da6771f0c6?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 105,
@@ -104,7 +108,8 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
       'tag': '-15%',
       'rating': 4.9,
       'reviews': 192,
-      'imageUrl': 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 106,
@@ -116,7 +121,8 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
       'tag': 'New',
       'rating': 4.8,
       'reviews': 76,
-      'imageUrl': 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&auto=format&fit=crop&q=80',
     },
   ];
 
@@ -175,51 +181,56 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
           'Newest Arrivals',
         ];
 
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE2E8F0),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Sort Products By',
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: const Color(0xFF111827),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                ...sortOptions.map((opt) {
-                  final isSel = _selectedSort == opt;
-                  return ListTile(
-                    title: Text(
-                      opt,
-                      style: GoogleFonts.plusJakartaSans(
-                        fontWeight: isSel ? FontWeight.w800 : FontWeight.w500,
-                        color: isSel ? AppColors.primary : const Color(0xFF334155),
-                      ),
+        final tiles = sortOptions.map((opt) {
+          final isSel = _selectedSort == opt;
+          return ListTile(
+            title: Text(
+              opt,
+              style: GoogleFonts.plusJakartaSans(
+                fontWeight: isSel ? FontWeight.w800 : FontWeight.w500,
+                color: isSel ? AppColors.primary : const Color(0xFF334155),
+              ),
+            ),
+            trailing: isSel
+                ? const Icon(Icons.check_rounded, color: AppColors.primary)
+                : null,
+            onTap: () {
+              setState(() => _selectedSort = opt);
+              Navigator.pop(context);
+              _fetchProducts();
+            },
+          );
+        }).toList();
+
+        return Material(
+          color: Colors.white,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE2E8F0),
+                      borderRadius: BorderRadius.circular(2),
                     ),
-                    trailing: isSel
-                        ? const Icon(Icons.check_rounded, color: AppColors.primary)
-                        : null,
-                    onTap: () {
-                      setState(() => _selectedSort = opt);
-                      Navigator.pop(context);
-                      _fetchProducts();
-                    },
-                  );
-                }),
-              ],
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Sort Products By',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF111827),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  ...tiles,
+                ],
+              ),
             ),
           ),
         );
@@ -276,7 +287,10 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                     children: [
                       Expanded(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
                             border: Border.all(color: const Color(0xFFE2E8F0)),
                             borderRadius: BorderRadius.circular(10),
@@ -287,7 +301,10 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                       const SizedBox(width: 12),
                       Expanded(
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
                           decoration: BoxDecoration(
                             border: Border.all(color: const Color(0xFFE2E8F0)),
                             borderRadius: BorderRadius.circular(10),
@@ -308,7 +325,11 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                   const SizedBox(height: 6),
                   Row(
                     children: [
-                      Checkbox(value: true, activeColor: AppColors.primary, onChanged: (_) {}),
+                      Checkbox(
+                        value: true,
+                        activeColor: AppColors.primary,
+                        onChanged: (_) {},
+                      ),
                       const Text('Free Shipping Only'),
                     ],
                   ),
@@ -321,11 +342,16 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       minimumSize: const Size(double.infinity, 48),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(12),
+                      ),
                     ),
                     child: const Text(
                       'Apply Filters',
-                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -339,8 +365,14 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final int count = _products.isNotEmpty ? _products.length : _mockFallbackProducts.length;
+    final int count = _products.isNotEmpty
+        ? _products.length
+        : _mockFallbackProducts.length;
 
+    return newMethod(context, count);
+  }
+
+  Scaffold newMethod(BuildContext context, int count) {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
@@ -348,7 +380,11 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: Color(0xFF1E293B)),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 20,
+            color: Color(0xFF1E293B),
+          ),
         ),
         title: Row(
           children: [
@@ -390,18 +426,27 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
         actions: [
           IconButton(
             onPressed: () {},
-            icon: const Icon(Icons.search_rounded, size: 22, color: Color(0xFF1E293B)),
+            icon: const Icon(
+              Icons.search_rounded,
+              size: 22,
+              color: Color(0xFF1E293B),
+            ),
           ),
           IconButton(
             onPressed: () {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) => const WishlistScreen(showBackButton: true),
+                  builder: (context) =>
+                      const WishlistScreen(showBackButton: true),
                 ),
               );
             },
-            icon: const Icon(Icons.favorite_border_rounded, size: 22, color: Color(0xFF1E293B)),
+            icon: const Icon(
+              Icons.favorite_border_rounded,
+              size: 22,
+              color: Color(0xFF1E293B),
+            ),
           ),
           Stack(
             children: [
@@ -410,11 +455,16 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const CartScreen(showBackButton: true),
+                      builder: (context) =>
+                          const CartScreen(showBackButton: true),
                     ),
                   );
                 },
-                icon: const Icon(Icons.shopping_cart_outlined, size: 24, color: Color(0xFF1E293B)),
+                icon: const Icon(
+                  Icons.shopping_cart_outlined,
+                  size: 24,
+                  color: Color(0xFF1E293B),
+                ),
               ),
               Consumer<CartProvider>(
                 builder: (context, cart, _) {
@@ -428,7 +478,10 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                         color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
-                      constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                      constraints: const BoxConstraints(
+                        minWidth: 16,
+                        minHeight: 16,
+                      ),
                       child: Center(
                         child: Text(
                           '${cart.itemCount}',
@@ -446,133 +499,132 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
               ),
             ],
           ),
-          const SizedBox(width: 6),
         ],
       ),
-      body: Stack(
-        children: [
-          Column(
-            children: [
-              const SizedBox(height: 4),
-
-              // 1. Control Toolbar (Sort, Filter, Grid View)
-              _buildControlToolbar(),
-
-              const SizedBox(height: 10),
-
-              // 2. Subcategory Filter Pills
-              _buildSubcategoryPills(),
-
-              const SizedBox(height: 10),
-
-              // 3. Results Summary Row
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      '$count Products found',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 12.5,
-                        fontWeight: FontWeight.w600,
-                        color: const Color(0xFF475569),
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _selectedSubcategory = 'All';
-                          _selectedSort = 'Popular';
-                        });
-                        _fetchProducts();
-                      },
-                      child: Text(
-                        'Clear All ✕',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.primary,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 10),
-
-              // 4. Products Grid / List View
-              Expanded(
-                child: _isLoading
-                    ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
-                    : _buildProductListing(),
-              ),
-            ],
-          ),
-
-          // 5. Floating Bottom Filter Pill
-          Positioned(
-            bottom: 20,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: GestureDetector(
-                onTap: _showFilterModal,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFFFF6F0),
-                    borderRadius: BorderRadius.circular(30),
-                    border: Border.all(color: const Color(0xFFFFD4BA)),
-                    boxShadow: const [
-                      BoxShadow(
-                        color: Color(0x1F000000),
-                        blurRadius: 10,
-                        offset: Offset(0, 4),
-                      ),
-                    ],
-                  ),
+      body: SafeArea(
+        child: Stack(
+          children: [
+            Column(
+              children: [
+                const SizedBox(height: 8),
+                // 3. Results Summary Row
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Row(
-                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const Icon(Icons.tune_rounded, size: 16, color: Color(0xFF1E293B)),
-                      const SizedBox(width: 6),
                       Text(
-                        'Filters',
+                        '$count Products found',
                         style: GoogleFonts.plusJakartaSans(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: const Color(0xFF1E293B),
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w600,
+                          color: const Color(0xFF475569),
                         ),
                       ),
-                      const SizedBox(width: 6),
-                      Container(
-                        width: 18,
-                        height: 18,
-                        decoration: const BoxDecoration(
-                          color: AppColors.primary,
-                          shape: BoxShape.circle,
-                        ),
-                        child: const Center(
-                          child: Text(
-                            '2',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 10,
-                              fontWeight: FontWeight.bold,
-                              height: 1,
-                            ),
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            _selectedSubcategory = 'All';
+                            _selectedSort = 'Popular';
+                          });
+                          _fetchProducts();
+                        },
+                        child: Text(
+                          'Clear All ✕',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.primary,
                           ),
                         ),
                       ),
                     ],
                   ),
                 ),
+                const SizedBox(height: 10),
+                // 4. Products Grid / List View
+                Expanded(
+                  child: _isLoading
+                      ? const Center(
+                          child: CircularProgressIndicator(
+                            color: AppColors.primary,
+                          ),
+                        )
+                      : _buildProductListing(),
+                ),
+              ],
+            ),
+
+            // 5. Floating Bottom Filter Pill
+            Positioned(
+              bottom: 20,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: GestureDetector(
+                  onTap: _showFilterModal,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 18,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFF6F0),
+                      borderRadius: BorderRadius.circular(30),
+                      border: Border.all(color: const Color(0xFFFFD4BA)),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x1F000000),
+                          blurRadius: 10,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.tune_rounded,
+                          size: 16,
+                          color: Color(0xFF1E293B),
+                        ),
+                        const SizedBox(width: 6),
+                        Text(
+                          'Filters',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: const Color(0xFF1E293B),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        Container(
+                          width: 18,
+                          height: 18,
+                          decoration: const BoxDecoration(
+                            color: AppColors.primary,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Center(
+                            child: Text(
+                              '2',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 10,
+                                fontWeight: FontWeight.bold,
+                                height: 1,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -598,7 +650,11 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.swap_vert_rounded, size: 18, color: Color(0xFF475569)),
+                    const Icon(
+                      Icons.swap_vert_rounded,
+                      size: 18,
+                      color: Color(0xFF475569),
+                    ),
                     const SizedBox(width: 4),
                     Expanded(
                       child: Text(
@@ -611,7 +667,11 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                         ),
                       ),
                     ),
-                    const Icon(Icons.keyboard_arrow_down_rounded, size: 16, color: Color(0xFF64748B)),
+                    const Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      size: 16,
+                      color: Color(0xFF64748B),
+                    ),
                   ],
                 ),
               ),
@@ -637,7 +697,11 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                   children: [
                     Row(
                       children: [
-                        const Icon(Icons.filter_alt_outlined, size: 16, color: Color(0xFF475569)),
+                        const Icon(
+                          Icons.filter_alt_outlined,
+                          size: 16,
+                          color: Color(0xFF475569),
+                        ),
                         const SizedBox(width: 6),
                         Text(
                           'Filter',
@@ -649,7 +713,11 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                         ),
                       ],
                     ),
-                    const Icon(Icons.keyboard_arrow_down_rounded, size: 16, color: Color(0xFF64748B)),
+                    const Icon(
+                      Icons.keyboard_arrow_down_rounded,
+                      size: 16,
+                      color: Color(0xFF64748B),
+                    ),
                   ],
                 ),
               ),
@@ -674,7 +742,9 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(
-                      _isGridView ? Icons.grid_view_rounded : Icons.view_list_rounded,
+                      _isGridView
+                          ? Icons.grid_view_rounded
+                          : Icons.view_list_rounded,
                       size: 16,
                       color: const Color(0xFF475569),
                     ),
@@ -719,10 +789,14 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
             child: Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               decoration: BoxDecoration(
-                color: isSelected ? const Color(0xFFFFF6F0) : const Color(0xFFF8FAFC),
+                color: isSelected
+                    ? const Color(0xFFFFF6F0)
+                    : const Color(0xFFF8FAFC),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(
-                  color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
+                  color: isSelected
+                      ? AppColors.primary
+                      : const Color(0xFFE2E8F0),
                   width: isSelected ? 1.4 : 1,
                 ),
               ),
@@ -731,7 +805,9 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 12,
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                  color: isSelected ? AppColors.primary : const Color(0xFF475569),
+                  color: isSelected
+                      ? AppColors.primary
+                      : const Color(0xFF475569),
                 ),
               ),
             ),
@@ -752,7 +828,9 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
         mainAxisSpacing: 14,
         childAspectRatio: _isGridView ? 0.65 : 1.9,
       ),
-      itemCount: _products.isNotEmpty ? _products.length : _mockFallbackProducts.length,
+      itemCount: _products.isNotEmpty
+          ? _products.length
+          : _mockFallbackProducts.length,
       itemBuilder: (context, index) {
         if (_products.isNotEmpty && index < _products.length) {
           final p = _products[index];
@@ -762,11 +840,16 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
             spec: p.description ?? 'High performance device',
             price: p.price,
             oldPrice: p.discountPrice != null ? p.price * 1.2 : null,
-            discount: p.discountPercent != null ? '-${p.discountPercent}%' : null,
+            discount: p.discountPercent != null
+                ? '-${p.discountPercent}%'
+                : null,
             tag: p.tag,
             rating: p.rating,
             reviews: p.reviewsCount,
-            imageUrl: p.imageUrl ?? _mockFallbackProducts[index % _mockFallbackProducts.length]['imageUrl'],
+            imageUrl:
+                p.imageUrl ??
+                _mockFallbackProducts[index %
+                    _mockFallbackProducts.length]['imageUrl'],
           );
         } else {
           final fp = _mockFallbackProducts[index];
@@ -838,215 +921,246 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
             ),
           ],
         ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Image Area with Tag & Wishlist
-          Stack(
-            children: [
-              Container(
-                height: 130,
-                width: double.infinity,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFF8FAFC),
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
-                ),
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
-                  child: Image.network(
-                    imageUrl,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => const Center(
-                      child: Icon(Icons.laptop_chromebook_rounded, size: 48, color: Colors.grey),
-                    ),
-                  ),
-                ),
-              ),
-
-              // Bestseller / New / Discount Tag
-              if (tag != null)
-                Positioned(
-                  left: 8,
-                  top: 8,
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2.5),
-                    decoration: BoxDecoration(
-                      color: tag == 'Bestseller'
-                          ? const Color(0xFFE8F5E9)
-                          : (tag == 'New' ? const Color(0xFFE0F2FE) : const Color(0xFFFFF1F2)),
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    child: Text(
-                      tag,
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 9.5,
-                        fontWeight: FontWeight.w800,
-                        color: tag == 'Bestseller'
-                            ? const Color(0xFF2E7D32)
-                            : (tag == 'New' ? const Color(0xFF0284C7) : const Color(0xFFE11D48)),
-                      ),
-                    ),
-                  ),
-                ),
-
-              // Wishlist Heart Button
-              Positioned(
-                right: 8,
-                top: 8,
-                child: GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      if (isWishlisted) {
-                        _wishlistIds.remove(id);
-                      } else {
-                        _wishlistIds.add(id);
-                      }
-                    });
-                  },
-                  child: Container(
-                    width: 28,
-                    height: 28,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                      boxShadow: [
-                        BoxShadow(color: Color(0x14000000), blurRadius: 4),
-                      ],
-                    ),
-                    child: Icon(
-                      isWishlisted ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-                      size: 16,
-                      color: isWishlisted ? const Color(0xFFEF4444) : const Color(0xFF64748B),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          // Content Area
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Image Area with Tag & Wishlist
+            Stack(
               children: [
-                // Product Title
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w800,
-                    color: const Color(0xFF111827),
+                Container(
+                  height: 130,
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(15),
+                    ),
                   ),
-                ),
-                const SizedBox(height: 2),
-
-                // Spec / description
-                Text(
-                  spec,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 10.5,
-                    fontWeight: FontWeight.w500,
-                    color: const Color(0xFF64748B),
-                  ),
-                ),
-                const SizedBox(height: 4),
-
-                // Rating
-                Row(
-                  children: [
-                    const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF59E0B)),
-                    const SizedBox(width: 2),
-                    Text(
-                      rating.toStringAsFixed(1),
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFF1F2937),
-                      ),
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(15),
                     ),
-                    const SizedBox(width: 2),
-                    Text(
-                      '($reviews)',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 10,
-                        color: const Color(0xFF94A3B8),
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-
-                // Prices & Discount
-                Row(
-                  children: [
-                    Text(
-                      '\$${price.toStringAsFixed(2)}',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w900,
-                        color: AppColors.primary,
-                      ),
-                    ),
-                    if (oldPrice != null) ...[
-                      const SizedBox(width: 4),
-                      Text(
-                        '\$${oldPrice.toStringAsFixed(2)}',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFF94A3B8),
-                          decoration: TextDecoration.lineThrough,
-                        ),
-                      ),
-                    ],
-                    if (discount != null) ...[
-                      const Spacer(),
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFECFDF5),
-                          borderRadius: BorderRadius.circular(4),
-                        ),
-                        child: Text(
-                          discount,
-                          style: GoogleFonts.plusJakartaSans(
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w800,
-                            color: const Color(0xFF059669),
+                    child: Image.network(
+                      imageUrl,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) =>
+                          const Center(
+                            child: Icon(
+                              Icons.laptop_chromebook_rounded,
+                              size: 48,
+                              color: Colors.grey,
+                            ),
                           ),
+                    ),
+                  ),
+                ),
+
+                // Bestseller / New / Discount Tag
+                if (tag != null)
+                  Positioned(
+                    left: 8,
+                    top: 8,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 2.5,
+                      ),
+                      decoration: BoxDecoration(
+                        color: tag == 'Bestseller'
+                            ? const Color(0xFFE8F5E9)
+                            : (tag == 'New'
+                                  ? const Color(0xFFE0F2FE)
+                                  : const Color(0xFFFFF1F2)),
+                        borderRadius: BorderRadius.circular(5),
+                      ),
+                      child: Text(
+                        tag,
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 9.5,
+                          fontWeight: FontWeight.w800,
+                          color: tag == 'Bestseller'
+                              ? const Color(0xFF2E7D32)
+                              : (tag == 'New'
+                                    ? const Color(0xFF0284C7)
+                                    : const Color(0xFFE11D48)),
                         ),
                       ),
-                    ],
-                  ],
-                ),
-                const SizedBox(height: 6),
+                    ),
+                  ),
 
-                // Free Shipping Tag
-                Row(
-                  children: [
-                    const Icon(Icons.local_shipping_outlined, size: 13, color: Color(0xFF059669)),
-                    const SizedBox(width: 4),
-                    Text(
-                      'Free Shipping',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 10,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFF059669),
+                // Wishlist Heart Button
+                Positioned(
+                  right: 8,
+                  top: 8,
+                  child: GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        if (isWishlisted) {
+                          _wishlistIds.remove(id);
+                        } else {
+                          _wishlistIds.add(id);
+                        }
+                      });
+                    },
+                    child: Container(
+                      width: 28,
+                      height: 28,
+                      decoration: const BoxDecoration(
+                        color: Colors.white,
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(color: Color(0x14000000), blurRadius: 4),
+                        ],
+                      ),
+                      child: Icon(
+                        isWishlisted
+                            ? Icons.favorite_rounded
+                            : Icons.favorite_border_rounded,
+                        size: 16,
+                        color: isWishlisted
+                            ? const Color(0xFFEF4444)
+                            : const Color(0xFF64748B),
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ],
             ),
-          ),
-        ],
+
+            // Content Area
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // Product Title
+                  Text(
+                    name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF111827),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+
+                  // Spec / description
+                  Text(
+                    spec,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w500,
+                      color: const Color(0xFF64748B),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+
+                  // Rating
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.star_rounded,
+                        size: 14,
+                        color: Color(0xFFF59E0B),
+                      ),
+                      const SizedBox(width: 2),
+                      Text(
+                        rating.toStringAsFixed(1),
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF1F2937),
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      Text(
+                        '($reviews)',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 10,
+                          color: const Color(0xFF94A3B8),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+
+                  // Prices & Discount
+                  Row(
+                    children: [
+                      Text(
+                        '\$${price.toStringAsFixed(2)}',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w900,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      if (oldPrice != null) ...[
+                        const SizedBox(width: 4),
+                        Text(
+                          '\$${oldPrice.toStringAsFixed(2)}',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w500,
+                            color: const Color(0xFF94A3B8),
+                            decoration: TextDecoration.lineThrough,
+                          ),
+                        ),
+                      ],
+                      if (discount != null) ...[
+                        const Spacer(),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 5,
+                            vertical: 1.5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFECFDF5),
+                            borderRadius: BorderRadius.circular(4),
+                          ),
+                          child: Text(
+                            discount,
+                            style: GoogleFonts.plusJakartaSans(
+                              fontSize: 9.5,
+                              fontWeight: FontWeight.w800,
+                              color: const Color(0xFF059669),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+
+                  // Free Shipping Tag
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.local_shipping_outlined,
+                        size: 13,
+                        color: Color(0xFF059669),
+                      ),
+                      const SizedBox(width: 4),
+                      Text(
+                        'Free Shipping',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF059669),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 }

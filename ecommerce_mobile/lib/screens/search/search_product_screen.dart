@@ -135,7 +135,11 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
         elevation: 0,
         leading: IconButton(
           onPressed: () => Navigator.pop(context),
-          icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: Color(0xFF1E293B)),
+          icon: const Icon(
+            Icons.arrow_back_ios_new_rounded,
+            size: 20,
+            color: Color(0xFF1E293B),
+          ),
         ),
         titleSpacing: 0,
         title: Container(
@@ -149,7 +153,11 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
           child: Row(
             children: [
               const SizedBox(width: 12),
-              const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
+              const Icon(
+                Icons.search_rounded,
+                size: 20,
+                color: Color(0xFF94A3B8),
+              ),
               const SizedBox(width: 8),
               Expanded(
                 child: TextField(
@@ -184,7 +192,11 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                     _searchController.clear();
                     setState(() => _searchResults = []);
                   },
-                  icon: const Icon(Icons.close_rounded, size: 18, color: Color(0xFF64748B)),
+                  icon: const Icon(
+                    Icons.close_rounded,
+                    size: 18,
+                    color: Color(0xFF64748B),
+                  ),
                   padding: EdgeInsets.zero,
                   constraints: const BoxConstraints(),
                 ),
@@ -193,10 +205,16 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                 onPressed: () async {
                   await Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const ScanSearchScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => const ScanSearchScreen(),
+                    ),
                   );
                 },
-                icon: const Icon(Icons.qr_code_scanner_rounded, size: 20, color: AppColors.primary),
+                icon: const Icon(
+                  Icons.qr_code_scanner_rounded,
+                  size: 20,
+                  color: AppColors.primary,
+                ),
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 constraints: const BoxConstraints(),
               ),
@@ -211,8 +229,12 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
 
           Expanded(
             child: _isLoading
-                ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
-                : (hasQuery ? _buildSearchResultsGrid() : _buildSearchSuggestions()),
+                ? const Center(
+                    child: CircularProgressIndicator(color: AppColors.primary),
+                  )
+                : (hasQuery
+                      ? _buildSearchResultsGrid()
+                      : _buildSearchSuggestions()),
           ),
         ],
       ),
@@ -243,11 +265,16 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
               },
               child: Container(
                 margin: const EdgeInsets.only(right: 8),
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: isAll ? AppColors.primary : const Color(0xFFF8FAFC),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: isAll ? AppColors.primary : const Color(0xFFE2E8F0)),
+                  border: Border.all(
+                    color: isAll ? AppColors.primary : const Color(0xFFE2E8F0),
+                  ),
                 ),
                 child: Center(
                   child: Text(
@@ -279,7 +306,9 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
               decoration: BoxDecoration(
                 color: isSel ? AppColors.primary : const Color(0xFFF8FAFC),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: isSel ? AppColors.primary : const Color(0xFFE2E8F0)),
+                border: Border.all(
+                  color: isSel ? AppColors.primary : const Color(0xFFE2E8F0),
+                ),
               ),
               child: Center(
                 child: Text(
@@ -310,7 +339,9 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
             onTap: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const ScanSearchScreen()),
+                MaterialPageRoute(
+                  builder: (context) => const ScanSearchScreen(),
+                ),
               );
             },
             child: Container(
@@ -330,7 +361,11 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                       color: AppColors.primary,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: const Icon(Icons.qr_code_scanner_rounded, color: Colors.white, size: 22),
+                    child: const Icon(
+                      Icons.qr_code_scanner_rounded,
+                      color: Colors.white,
+                      size: 22,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
@@ -356,7 +391,11 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                       ],
                     ),
                   ),
-                  const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: AppColors.primary),
+                  const Icon(
+                    Icons.arrow_forward_ios_rounded,
+                    size: 14,
+                    color: AppColors.primary,
+                  ),
                 ],
               ),
             ),
@@ -381,7 +420,10 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
               return GestureDetector(
                 onTap: () => _handleRecentSearchTap(tag),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 7,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFF8FAFC),
                     borderRadius: BorderRadius.circular(12),
@@ -390,7 +432,11 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.history_rounded, size: 14, color: Color(0xFF94A3B8)),
+                      const Icon(
+                        Icons.history_rounded,
+                        size: 14,
+                        color: Color(0xFF94A3B8),
+                      ),
                       const SizedBox(width: 6),
                       Text(
                         tag,
@@ -427,7 +473,10 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
               return GestureDetector(
                 onTap: () => _handleRecentSearchTap(cleanTag),
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 7,
+                  ),
                   decoration: BoxDecoration(
                     color: const Color(0xFFFFF6F0),
                     borderRadius: BorderRadius.circular(12),
@@ -465,7 +514,11 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                   color: Color(0xFFF8FAFC),
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(Icons.search_off_rounded, size: 40, color: Color(0xFF94A3B8)),
+                child: const Icon(
+                  Icons.search_off_rounded,
+                  size: 40,
+                  color: Color(0xFF94A3B8),
+                ),
               ),
               const SizedBox(height: 16),
               Text(
@@ -560,26 +613,42 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                     width: double.infinity,
                     decoration: const BoxDecoration(
                       color: Color(0xFFF8FAFC),
-                      borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
+                      borderRadius: BorderRadius.vertical(
+                        top: Radius.circular(15),
+                      ),
                     ),
                     child: ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
-                      child: product.imageUrl != null && product.imageUrl!.isNotEmpty
+                      borderRadius: const BorderRadius.vertical(
+                        top: Radius.circular(15),
+                      ),
+                      child:
+                          product.imageUrl != null &&
+                              product.imageUrl!.isNotEmpty
                           ? Image.network(
                               product.imageUrl!,
                               fit: BoxFit.contain,
                               errorBuilder: (context, error, stackTrace) =>
-                                  const Icon(Icons.inventory_2_outlined, color: Colors.grey),
+                                  const Icon(
+                                    Icons.inventory_2_outlined,
+                                    color: Colors.grey,
+                                  ),
                             )
-                          : const Icon(Icons.inventory_2_outlined, color: Colors.grey),
+                          : const Icon(
+                              Icons.inventory_2_outlined,
+                              color: Colors.grey,
+                            ),
                     ),
                   ),
-                  if (product.discountPercent != null && product.discountPercent! > 0)
+                  if (product.discountPercent != null &&
+                      product.discountPercent! > 0)
                     Positioned(
                       top: 8,
                       left: 8,
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 3,
+                        ),
                         decoration: BoxDecoration(
                           color: const Color(0xFFEF4444),
                           borderRadius: BorderRadius.circular(6),
@@ -639,7 +708,8 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                               color: AppColors.primary,
                             ),
                           ),
-                          if (product.discountPrice != null && product.discountPrice! > 0)
+                          if (product.discountPrice != null &&
+                              product.discountPrice! > 0)
                             Text(
                               '\$${product.price.toStringAsFixed(2)}',
                               style: GoogleFonts.plusJakartaSans(
@@ -652,8 +722,14 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          final auth = Provider.of<AuthProvider>(context, listen: false);
-                          final cart = Provider.of<CartProvider>(context, listen: false);
+                          final auth = Provider.of<AuthProvider>(
+                            context,
+                            listen: false,
+                          );
+                          final cart = Provider.of<CartProvider>(
+                            context,
+                            listen: false,
+                          );
                           cart.addToCart(auth.token, product.id, 1);
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
@@ -670,7 +746,11 @@ class _SearchProductScreenState extends State<SearchProductScreen> {
                             color: AppColors.primary,
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          child: const Icon(Icons.add_shopping_cart_rounded, color: Colors.white, size: 14),
+                          child: const Icon(
+                            Icons.add_shopping_cart_rounded,
+                            color: Colors.white,
+                            size: 14,
+                          ),
                         ),
                       ),
                     ],

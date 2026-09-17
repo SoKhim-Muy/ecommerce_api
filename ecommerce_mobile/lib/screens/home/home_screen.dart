@@ -72,15 +72,19 @@ class _HomeScreenState extends State<HomeScreen> {
 
   List<Map<String, dynamic>> _getEffectiveBanners() {
     if (_banners.isNotEmpty) {
-      return _banners.map((b) => {
-        'tag': 'SPECIAL OFFER',
-        'title': b.title,
-        'subtitle': b.subtitle ?? 'On selected top items',
-        'buttonText': b.buttonText ?? 'Shop Now',
-        'imageUrl': b.imageUrl,
-        'discount': '50%\nOFF',
-        'colors': [const Color(0xFFFFF0E8), const Color(0xFFFFE3D6)],
-      }).toList();
+      return _banners
+          .map(
+            (b) => {
+              'tag': 'SPECIAL OFFER',
+              'title': b.title,
+              'subtitle': b.subtitle ?? 'On selected top items',
+              'buttonText': b.buttonText ?? 'Shop Now',
+              'imageUrl': b.imageUrl,
+              'discount': '50%\nOFF',
+              'colors': [const Color(0xFFFFF0E8), const Color(0xFFFFE3D6)],
+            },
+          )
+          .toList();
     }
 
     return [
@@ -89,16 +93,19 @@ class _HomeScreenState extends State<HomeScreen> {
         'title': 'Khmer New Year Mega Tech Expo',
         'subtitle': 'Save up to 50% on top smartphones, laptops & gadgets',
         'buttonText': 'Shop Electronics',
-        'imageUrl': 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&auto=format&fit=crop&q=80',
+        'imageUrl':
+            'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&auto=format&fit=crop&q=80',
         'discount': '50%\nOFF',
         'colors': [const Color(0xFFFFF0E8), const Color(0xFFFFE3D6)],
       },
       {
         'tag': 'APPLE KEYNOTE DEALS',
         'title': 'iPhone 15 & MacBook Pro M3',
-        'subtitle': 'Official Apple warranty with instant \$150 discount coupon',
+        'subtitle':
+            'Official Apple warranty with instant \$150 discount coupon',
         'buttonText': 'Explore Apple',
-        'imageUrl': 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&auto=format&fit=crop&q=80',
+        'imageUrl':
+            'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=300&auto=format&fit=crop&q=80',
         'discount': '30%\nOFF',
         'colors': [const Color(0xFFEFF6FF), const Color(0xFFDBEAFE)],
       },
@@ -107,7 +114,8 @@ class _HomeScreenState extends State<HomeScreen> {
         'title': 'Sony WH-1000XM5 Wireless ANC',
         'subtitle': 'Studio sound clarity & industry leading noise cancelling',
         'buttonText': 'Shop Audio',
-        'imageUrl': 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&auto=format&fit=crop&q=80',
+        'imageUrl':
+            'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&auto=format&fit=crop&q=80',
         'discount': '40%\nOFF',
         'colors': [const Color(0xFFF5F3FF), const Color(0xFFEDE9FE)],
       },
@@ -116,7 +124,8 @@ class _HomeScreenState extends State<HomeScreen> {
         'title': 'Nike Air Max Running Collection',
         'subtitle': 'Maximum lightweight comfort for runners and street style',
         'buttonText': 'Shop Footwear',
-        'imageUrl': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&auto=format&fit=crop&q=80',
+        'imageUrl':
+            'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&auto=format&fit=crop&q=80',
         'discount': '35%\nOFF',
         'colors': [const Color(0xFFECFDF5), const Color(0xFFD1FAE5)],
       },
@@ -198,7 +207,9 @@ class _HomeScreenState extends State<HomeScreen> {
       color: AppColors.primary,
       onRefresh: _fetchHomeData,
       child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+        physics: const AlwaysScrollableScrollPhysics(
+          parent: BouncingScrollPhysics(),
+        ),
         padding: const EdgeInsets.only(bottom: 24),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -259,7 +270,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   shape: BoxShape.circle,
                   border: Border.all(color: const Color(0xFFF1F5F9), width: 2),
                   image: const DecorationImage(
-                    image: NetworkImage('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80'),
+                    image: NetworkImage(
+                      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
+                    ),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -322,7 +335,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: AppColors.primary,
                     shape: BoxShape.circle,
                   ),
-                  constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                  constraints: const BoxConstraints(
+                    minWidth: 16,
+                    minHeight: 16,
+                  ),
                   child: Center(
                     child: Text(
                       '3',
@@ -357,7 +373,11 @@ class _HomeScreenState extends State<HomeScreen> {
         padding: const EdgeInsets.symmetric(horizontal: 14),
         child: Row(
           children: [
-            const Icon(Icons.search_rounded, size: 20, color: Color(0xFF94A3B8)),
+            const Icon(
+              Icons.search_rounded,
+              size: 20,
+              color: Color(0xFF94A3B8),
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: GestureDetector(
@@ -365,7 +385,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const SearchProductScreen()),
+                    MaterialPageRoute(
+                      builder: (context) => const SearchProductScreen(),
+                    ),
                   );
                 },
                 child: Text(
@@ -382,10 +404,16 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => const ScanSearchScreen()),
+                  MaterialPageRoute(
+                    builder: (context) => const ScanSearchScreen(),
+                  ),
                 );
               },
-              icon: const Icon(Icons.qr_code_scanner_rounded, size: 20, color: AppColors.primary),
+              icon: const Icon(
+                Icons.qr_code_scanner_rounded,
+                size: 20,
+                color: AppColors.primary,
+              ),
               padding: EdgeInsets.zero,
               constraints: const BoxConstraints(),
             ),
@@ -416,11 +444,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: GestureDetector(
                   onTap: () {
-                    final queryWords = (banner['title'] as String).split(' ').take(2).join(' ');
+                    final queryWords = (banner['title'] as String)
+                        .split(' ')
+                        .take(2)
+                        .join(' ');
                     Navigator.push(
                       context,
                       MaterialPageRoute(
-                        builder: (context) => SearchProductScreen(initialQuery: queryWords),
+                        builder: (context) =>
+                            SearchProductScreen(initialQuery: queryWords),
                       ),
                     );
                   },
@@ -428,7 +460,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: double.infinity,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: (banner['colors'] as List<Color>?) ?? [const Color(0xFFFFF0E8), const Color(0xFFFFE3D6)],
+                        colors:
+                            (banner['colors'] as List<Color>?) ??
+                            [const Color(0xFFFFF0E8), const Color(0xFFFFE3D6)],
                         begin: Alignment.topLeft,
                         end: Alignment.bottomRight,
                       ),
@@ -445,15 +479,23 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         // Left Text Content
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 14,
+                          ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 7,
+                                  vertical: 2,
+                                ),
                                 decoration: BoxDecoration(
-                                  color: AppColors.primary.withValues(alpha: 0.12),
+                                  color: AppColors.primary.withValues(
+                                    alpha: 0.12,
+                                  ),
                                   borderRadius: BorderRadius.circular(6),
                                 ),
                                 child: Text(
@@ -498,7 +540,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
                               const SizedBox(height: 8),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 5,
+                                ),
                                 decoration: BoxDecoration(
                                   color: AppColors.primary,
                                   borderRadius: BorderRadius.circular(16),
@@ -522,7 +567,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ),
                                     ),
                                     const SizedBox(width: 4),
-                                    const Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 11),
+                                    const Icon(
+                                      Icons.arrow_forward_rounded,
+                                      color: Colors.white,
+                                      size: 11,
+                                    ),
                                   ],
                                 ),
                               ),
@@ -537,12 +586,16 @@ class _HomeScreenState extends State<HomeScreen> {
                           bottom: 12,
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(12),
-                            child: banner['imageUrl'] != null && (banner['imageUrl'] as String).isNotEmpty
+                            child:
+                                banner['imageUrl'] != null &&
+                                    (banner['imageUrl'] as String).isNotEmpty
                                 ? Image.network(
                                     banner['imageUrl'] as String,
                                     width: 125,
                                     fit: BoxFit.contain,
-                                    errorBuilder: (context, error, stackTrace) => _buildFallbackBannerGraphics(),
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            _buildFallbackBannerGraphics(),
                                   )
                                 : _buildFallbackBannerGraphics(),
                           ),
@@ -606,9 +659,17 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildFallbackBannerGraphics() {
     return Row(
       children: [
-        Icon(Icons.headphones_rounded, size: 68, color: const Color(0xFFC29B7F).withAlpha(200)),
+        Icon(
+          Icons.headphones_rounded,
+          size: 68,
+          color: const Color(0xFFC29B7F).withAlpha(200),
+        ),
         const SizedBox(width: 4),
-        Icon(Icons.watch_rounded, size: 54, color: const Color(0xFF1E293B).withAlpha(180)),
+        Icon(
+          Icons.watch_rounded,
+          size: 54,
+          color: const Color(0xFF1E293B).withAlpha(180),
+        ),
       ],
     );
   }
@@ -652,7 +713,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         color: AppColors.primary,
                       ),
                     ),
-                    const Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.primary),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      size: 16,
+                      color: AppColors.primary,
+                    ),
                   ],
                 ),
               ),
@@ -666,7 +731,9 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
-            itemCount: _categories.isNotEmpty ? _categories.length : defaultCategories.length,
+            itemCount: _categories.isNotEmpty
+                ? _categories.length
+                : defaultCategories.length,
             separatorBuilder: (context, index) => const SizedBox(width: 14),
             itemBuilder: (context, index) {
               String name = 'Category';
@@ -692,7 +759,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       builder: (context) => CategoryProductsScreen(
                         title: name,
                         emoji: icon,
-                        category: _categories.isNotEmpty && index < _categories.length ? _categories[index] : null,
+                        category:
+                            _categories.isNotEmpty && index < _categories.length
+                            ? _categories[index]
+                            : null,
                       ),
                     ),
                   );
@@ -745,7 +815,8 @@ class _HomeScreenState extends State<HomeScreen> {
         'discount': '-20%',
         'rating': 4.8,
         'reviews': 128,
-        'image': 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&auto=format&fit=crop&q=80',
+        'image':
+            'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=300&auto=format&fit=crop&q=80',
       },
       {
         'id': 3,
@@ -755,7 +826,8 @@ class _HomeScreenState extends State<HomeScreen> {
         'discount': '-15%',
         'rating': 4.7,
         'reviews': 96,
-        'image': 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&auto=format&fit=crop&q=80',
+        'image':
+            'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&auto=format&fit=crop&q=80',
       },
       {
         'id': 4,
@@ -765,7 +837,8 @@ class _HomeScreenState extends State<HomeScreen> {
         'discount': '-25%',
         'rating': 4.6,
         'reviews': 74,
-        'image': 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&auto=format&fit=crop&q=80',
+        'image':
+            'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=300&auto=format&fit=crop&q=80',
       },
       {
         'id': 5,
@@ -775,7 +848,8 @@ class _HomeScreenState extends State<HomeScreen> {
         'discount': '-30%',
         'rating': 4.9,
         'reviews': 210,
-        'image': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&auto=format&fit=crop&q=80',
+        'image':
+            'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&auto=format&fit=crop&q=80',
       },
     ];
 
@@ -806,9 +880,21 @@ class _HomeScreenState extends State<HomeScreen> {
               Row(
                 children: [
                   _buildTimerBadge(hrs, 'Hrs'),
-                  const Text(' : ', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF94A3B8))),
+                  const Text(
+                    ' : ',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF94A3B8),
+                    ),
+                  ),
                   _buildTimerBadge(mins, 'Min'),
-                  const Text(' : ', style: TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF94A3B8))),
+                  const Text(
+                    ' : ',
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF94A3B8),
+                    ),
+                  ),
                   _buildTimerBadge(secs, 'Sec'),
                 ],
               ),
@@ -823,7 +909,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: AppColors.primary,
                     ),
                   ),
-                  const Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.primary),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
                 ],
               ),
             ],
@@ -839,20 +929,28 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 20),
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
-            itemCount: _flashSaleProducts.isNotEmpty ? _flashSaleProducts.length : fallbackProducts.length,
+            itemCount: _flashSaleProducts.isNotEmpty
+                ? _flashSaleProducts.length
+                : fallbackProducts.length,
             separatorBuilder: (context, index) => const SizedBox(width: 14),
             itemBuilder: (context, index) {
-              if (_flashSaleProducts.isNotEmpty && index < _flashSaleProducts.length) {
+              if (_flashSaleProducts.isNotEmpty &&
+                  index < _flashSaleProducts.length) {
                 final p = _flashSaleProducts[index];
                 return _buildProductCard(
                   id: p.id,
                   title: p.name,
                   price: p.price,
                   oldPrice: p.discountPrice != null ? p.price * 1.2 : null,
-                  discount: p.discountPercent != null ? '-${p.discountPercent}%' : '-20%',
+                  discount: p.discountPercent != null
+                      ? '-${p.discountPercent}%'
+                      : '-20%',
                   rating: p.rating,
                   reviews: p.reviewsCount,
-                  imageUrl: p.imageUrl ?? fallbackProducts[index % fallbackProducts.length]['image'],
+                  imageUrl:
+                      p.imageUrl ??
+                      fallbackProducts[index %
+                          fallbackProducts.length]['image'],
                 );
               } else {
                 final fp = fallbackProducts[index];
@@ -915,7 +1013,9 @@ class _HomeScreenState extends State<HomeScreen> {
       'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300&auto=format&fit=crop&q=80',
     ];
 
-    final int count = _newArrivals.isNotEmpty ? _newArrivals.length : arrivalImages.length;
+    final int count = _newArrivals.isNotEmpty
+        ? _newArrivals.length
+        : arrivalImages.length;
 
     return Column(
       children: [
@@ -942,7 +1042,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: AppColors.primary,
                     ),
                   ),
-                  const Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.primary),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
                 ],
               ),
             ],
@@ -959,7 +1063,9 @@ class _HomeScreenState extends State<HomeScreen> {
             separatorBuilder: (context, index) => const SizedBox(width: 14),
             itemBuilder: (context, index) {
               String imgUrl = arrivalImages[index % arrivalImages.length];
-              if (_newArrivals.isNotEmpty && index < _newArrivals.length && _newArrivals[index].imageUrl != null) {
+              if (_newArrivals.isNotEmpty &&
+                  index < _newArrivals.length &&
+                  _newArrivals[index].imageUrl != null) {
                 imgUrl = _newArrivals[index].imageUrl!;
               }
 
@@ -975,7 +1081,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Image.network(
                     imgUrl,
                     fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => const Icon(Icons.shopping_bag_outlined, color: Colors.grey),
+                    errorBuilder: (context, error, stackTrace) => const Icon(
+                      Icons.shopping_bag_outlined,
+                      color: Colors.grey,
+                    ),
                   ),
                 ),
               );
@@ -1008,7 +1117,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 id: id,
                 name: title,
                 slug: title.toLowerCase().replaceAll(' ', '-'),
-                description: 'High performance device with advanced features and warranty.',
+                description:
+                    'High performance device with advanced features and warranty.',
                 price: price,
                 discountPrice: oldPrice,
                 stock: 20,
@@ -1027,149 +1137,161 @@ class _HomeScreenState extends State<HomeScreen> {
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: const Color(0xFFE2E8F0)),
         ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // Image Box with Discount Sticker & Wishlist Heart
-          Stack(
-            children: [
-              Container(
-                height: 120,
-                width: double.infinity,
-                decoration: const BoxDecoration(
-                  color: Color(0xFFF8FAFC),
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
-                ),
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
-                  child: Image.network(
-                    imageUrl,
-                    fit: BoxFit.contain,
-                    errorBuilder: (context, error, stackTrace) => const Icon(Icons.image_outlined, size: 40, color: Colors.grey),
-                  ),
-                ),
-              ),
-
-              // Discount Tag
-              Positioned(
-                left: 8,
-                bottom: 8,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: AppColors.primary,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    discount,
-                    style: GoogleFonts.plusJakartaSans(
-                      color: Colors.white,
-                      fontSize: 9.5,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
-                ),
-              ),
-
-              // Wishlist Heart Icon
-              Positioned(
-                right: 8,
-                top: 8,
-                child: Container(
-                  width: 26,
-                  height: 26,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    shape: BoxShape.circle,
-                    boxShadow: [
-                      BoxShadow(
-                        color: Color(0x1A000000),
-                        blurRadius: 4,
-                      ),
-                    ],
-                  ),
-                  child: const Icon(
-                    Icons.favorite_border_rounded,
-                    size: 15,
-                    color: Color(0xFF64748B),
-                  ),
-                ),
-              ),
-            ],
-          ),
-
-          // Title & Prices
-          Padding(
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            // Image Box with Discount Sticker & Wishlist Heart
+            Stack(
               children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w700,
-                    color: const Color(0xFF111827),
+                Container(
+                  height: 120,
+                  width: double.infinity,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(15),
+                    ),
+                  ),
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(15),
+                    ),
+                    child: Image.network(
+                      imageUrl,
+                      fit: BoxFit.contain,
+                      errorBuilder: (context, error, stackTrace) => const Icon(
+                        Icons.image_outlined,
+                        size: 40,
+                        color: Colors.grey,
+                      ),
+                    ),
                   ),
                 ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    Text(
-                      '\$${price.toStringAsFixed(2)}',
+
+                // Discount Tag
+                Positioned(
+                  left: 8,
+                  bottom: 8,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 6,
+                      vertical: 2,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppColors.primary,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      discount,
                       style: GoogleFonts.plusJakartaSans(
-                        fontSize: 13.5,
+                        color: Colors.white,
+                        fontSize: 9.5,
                         fontWeight: FontWeight.w800,
-                        color: AppColors.primary,
                       ),
                     ),
-                    if (oldPrice != null) ...[
-                      const SizedBox(width: 4),
-                      Text(
-                        '\$${oldPrice.toStringAsFixed(2)}',
-                        style: GoogleFonts.plusJakartaSans(
-                          fontSize: 10.5,
-                          fontWeight: FontWeight.w500,
-                          color: const Color(0xFF94A3B8),
-                          decoration: TextDecoration.lineThrough,
-                        ),
-                      ),
-                    ],
-                  ],
+                  ),
                 ),
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF59E0B)),
-                    const SizedBox(width: 2),
-                    Text(
-                      rating.toStringAsFixed(1),
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w700,
-                        color: const Color(0xFF1F2937),
-                      ),
+
+                // Wishlist Heart Icon
+                Positioned(
+                  right: 8,
+                  top: 8,
+                  child: Container(
+                    width: 26,
+                    height: 26,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(color: Color(0x1A000000), blurRadius: 4),
+                      ],
                     ),
-                    const SizedBox(width: 2),
-                    Text(
-                      '($reviews)',
-                      style: GoogleFonts.plusJakartaSans(
-                        fontSize: 10,
-                        color: const Color(0xFF94A3B8),
-                      ),
+                    child: const Icon(
+                      Icons.favorite_border_rounded,
+                      size: 15,
+                      color: Color(0xFF64748B),
                     ),
-                  ],
+                  ),
                 ),
               ],
             ),
-          ),
-        ],
+
+            // Title & Prices
+            Padding(
+              padding: const EdgeInsets.all(10),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w700,
+                      color: const Color(0xFF111827),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      Text(
+                        '\$${price.toStringAsFixed(2)}',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 13.5,
+                          fontWeight: FontWeight.w800,
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      if (oldPrice != null) ...[
+                        const SizedBox(width: 4),
+                        Text(
+                          '\$${oldPrice.toStringAsFixed(2)}',
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w500,
+                            color: const Color(0xFF94A3B8),
+                            decoration: TextDecoration.lineThrough,
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Row(
+                    children: [
+                      const Icon(
+                        Icons.star_rounded,
+                        size: 14,
+                        color: Color(0xFFF59E0B),
+                      ),
+                      const SizedBox(width: 2),
+                      Text(
+                        rating.toStringAsFixed(1),
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF1F2937),
+                        ),
+                      ),
+                      const SizedBox(width: 2),
+                      Text(
+                        '($reviews)',
+                        style: GoogleFonts.plusJakartaSans(
+                          fontSize: 10,
+                          color: const Color(0xFF94A3B8),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 
   // 7. Bottom Navigation Bar with 5 Tabs
   Widget _buildBottomNavigationBar() {
@@ -1186,7 +1308,14 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           _buildNavItem(0, Icons.home_rounded, 'Home'),
           _buildNavItem(1, Icons.grid_view_rounded, 'Categories'),
-          _buildNavItem(2, Icons.shopping_cart_outlined, 'Cart', badgeCount: cartProvider.itemCount > 0 ? cartProvider.itemCount : null),
+          _buildNavItem(
+            2,
+            Icons.shopping_cart_outlined,
+            'Cart',
+            badgeCount: cartProvider.itemCount > 0
+                ? cartProvider.itemCount
+                : null,
+          ),
           _buildNavItem(3, Icons.inventory_2_outlined, 'Orders'),
           _buildNavItem(4, Icons.person_outline_rounded, 'Account'),
         ],
@@ -1194,7 +1323,12 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  Widget _buildNavItem(int index, IconData icon, String label, {int? badgeCount}) {
+  Widget _buildNavItem(
+    int index,
+    IconData icon,
+    String label, {
+    int? badgeCount,
+  }) {
     final bool isSelected = _currentBottomNavIndex == index;
 
     return GestureDetector(
@@ -1221,7 +1355,10 @@ class _HomeScreenState extends State<HomeScreen> {
                       color: AppColors.primary,
                       shape: BoxShape.circle,
                     ),
-                    constraints: const BoxConstraints(minWidth: 14, minHeight: 14),
+                    constraints: const BoxConstraints(
+                      minWidth: 14,
+                      minHeight: 14,
+                    ),
                     child: Center(
                       child: Text(
                         '$badgeCount',

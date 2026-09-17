@@ -149,41 +149,47 @@ class _LoginScreenState extends State<LoginScreen> {
                         padding: EdgeInsets.zero,
                         alignment: Alignment.centerLeft,
                       ),
-                      PopupMenuButton<String>(
-                        tooltip: 'Quick 1-Click Demo Login',
-                        onSelected: (val) {
-                          if (val == 'admin') _fillPreset('admin@ecommerce.test', 'password');
-                          if (val == 'vendor_sokha') _fillPreset('sokha@phnompenhelectronics.com', 'password');
-                          if (val == 'vendor_bopha') _fillPreset('bopha@angkorfashion.com', 'password');
-                          if (val == 'customer') _fillPreset('rithy.sok@example.com', 'password');
-                        },
-                        itemBuilder: (context) => [
-                          const PopupMenuItem(value: 'admin', child: Text('👑 Admin (admin@ecommerce.test)')),
-                          const PopupMenuItem(value: 'vendor_sokha', child: Text('🏪 Vendor Sokha (Electronics)')),
-                          const PopupMenuItem(value: 'vendor_bopha', child: Text('👗 Vendor Bopha (Fashion)')),
-                          const PopupMenuItem(value: 'customer', child: Text('👤 Customer Rithy (Phnom Penh)')),
-                        ],
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                          decoration: BoxDecoration(
-                            color: const Color(0x1AFF6600),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(color: const Color(0x4DFF6600)),
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              const Icon(Icons.flash_on_rounded, size: 14, color: AppColors.primary),
-                              const SizedBox(width: 4),
-                              Text(
-                                'Demo Accounts',
-                                style: GoogleFonts.plusJakartaSans(
-                                  fontSize: 11.5,
-                                  fontWeight: FontWeight.w700,
-                                  color: AppColors.primary,
+                      Flexible(
+                        child: PopupMenuButton<String>(
+                          tooltip: 'Quick 1-Click Demo Login',
+                          onSelected: (val) {
+                            if (val == 'admin') _fillPreset('admin@ecommerce.test', 'password123');
+                            if (val == 'vendor_sokha') _fillPreset('sokha@phnompenhelectronics.com', 'password123');
+                            if (val == 'vendor_bopha') _fillPreset('bopha@angkorfashion.com', 'password123');
+                            if (val == 'customer') _fillPreset('rithy.sok@example.com', 'password123');
+                          },
+                          itemBuilder: (context) => [
+                            const PopupMenuItem(value: 'admin', child: Text('👑 Admin (admin@ecommerce.test)')),
+                            const PopupMenuItem(value: 'vendor_sokha', child: Text('🏪 Vendor Sokha (Electronics)')),
+                            const PopupMenuItem(value: 'vendor_bopha', child: Text('👗 Vendor Bopha (Fashion)')),
+                            const PopupMenuItem(value: 'customer', child: Text('👤 Customer Rithy (Phnom Penh)')),
+                          ],
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: const Color(0x1AFF6600),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: const Color(0x4DFF6600)),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                const Icon(Icons.flash_on_rounded, size: 14, color: AppColors.primary),
+                                const SizedBox(width: 4),
+                                Flexible(
+                                  child: Text(
+                                    'Demo Accounts',
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 1,
+                                    style: GoogleFonts.plusJakartaSans(
+                                      fontSize: 11.5,
+                                      fontWeight: FontWeight.w700,
+                                      color: AppColors.primary,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -413,7 +419,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           icon: _buildGoogleLogo(),
                           label: 'Continue with Google',
                           onPressed: () {
-                            _fillPreset('rithy.sok@example.com', 'password');
+                            _fillPreset('rithy.sok@example.com', 'password123');
                             _handleLogin();
                           },
                         ),
@@ -443,7 +449,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           label: 'Continue with Facebook',
                           onPressed: () {
-                            _fillPreset('kalyan.keo@example.com', 'password');
+                            _fillPreset('kalyan.keo@example.com', 'password123');
                             _handleLogin();
                           },
                         ),

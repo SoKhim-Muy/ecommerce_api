@@ -11,11 +11,14 @@ class OrderItemResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'order_id' => $this->order_id,
             'product_id' => $this->product_id,
-            'quantity' => $this->quantity,
+            'product_name' => $this->product_name,
+            'quantity' => (int) $this->quantity,
             'unit_price' => (float) $this->unit_price,
-            'total' => (float) $this->total,
-            'product' => new ProductResource($this->whenLoaded('product')),
+            'total_price' => (float) ($this->total_price ?? 0),
+            'total' => (float) ($this->total_price ?? 0),
+            'product' => $this->whenLoaded('product', fn () => new ProductResource($this->product)),
         ];
     }
 }

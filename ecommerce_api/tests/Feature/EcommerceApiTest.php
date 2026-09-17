@@ -2,6 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Models\Order;
+use App\Models\Payment;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -76,5 +79,36 @@ class EcommerceApiTest extends TestCase
                 ],
                 'meta'
             ]);
+    }
+
+    public function test_customer_can_view_their_order_details(): void
+    {
+        $customer = User::factory()->create([
+            'role' => 'customer',
+            'status' => 'active',
+        ]);
+
+        if (! $customer instanceof \Illuminate\Contracts\Auth\Authenticatable) {
+            $this->fail('Expected a valid authenticatable user instance.');
+        }
+
+        $order = Order::factory()->create([
+            'user_id' => $customer->id,
+            'status' => 'pending',
+        ]);
+
+        Payment::factory()->create([
+            'order_id' => $order->id,
+            'status' => 'paid',
+            'amount' => $order->grand_total,
+        ]);
+
+        $response = $this->actingAs($customer, 'sanctum')
+            ->getJson('/api/v1/customer/orders/' . $order->id);
+
+        $response->assertOk()
+            ->assertJsonPath('success', true)
+            ->assertJsonPath('data.id', $order->id)
+            ->assertJsonPath('data.status', 'pending');
     }
 }

@@ -3,32 +3,33 @@ import 'package:google_fonts/google_fonts.dart';
 
 class AppColors {
   // Vibrant Orange primary brand matching reference mockups
-  static const Color primary = Color(0xFFFF6600);
-  static const Color primaryLight = Color(0xFFFF8533);
-  static const Color primaryDark = Color(0xFFE65500);
+  // Updated palette: cool, professional blue with muted neutrals
+  static const Color primary = Color(0xFF0B63D6); // refined brand blue
+  static const Color primaryLight = Color(0xFF2E86FF);
+  static const Color primaryDark = Color(0xFF0749A6);
 
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFFFF7A1A), Color(0xFFFF5500)],
+    colors: [Color(0xFF2E86FF), Color(0xFF0B63D6)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient waveGradient = LinearGradient(
-    colors: [Color(0xFFFF8533), Color(0xFFFF5500), Color(0xFFE64D00)],
+    colors: [Color(0xFFEDF6FF), Color(0xFFDFF0FF)],
     begin: Alignment.topCenter,
     end: Alignment.bottomCenter,
   );
 
-  static const Color background = Color(0xFFFAFAFC);
+  static const Color background = Color(0xFFF6F8FB);
   static const Color card = Colors.white;
-  static const Color textDark = Color(0xFF111827);
-  static const Color textBody = Color(0xFF4B5563);
-  static const Color textMuted = Color(0xFF9CA3AF);
-  static const Color border = Color(0xFFE5E7EB);
-  static const Color borderFocus = Color(0xFFFF6600);
+  static const Color textDark = Color(0xFF0F1724);
+  static const Color textBody = Color(0xFF475569);
+  static const Color textMuted = Color(0xFF94A3B8);
+  static const Color border = Color(0xFFE6EAF0);
+  static const Color borderFocus = primary;
   static const Color inputFill = Color(0xFFFFFFFF);
-  static const Color success = Color(0xFF10B981);
-  static const Color error = Color(0xFFEF4444);
+  static const Color success = Color(0xFF0F9D58);
+  static const Color error = Color(0xFFDC3545);
 }
 
 class AppTheme {
@@ -39,61 +40,76 @@ class AppTheme {
       colorScheme: ColorScheme.fromSeed(
         seedColor: AppColors.primary,
         primary: AppColors.primary,
-        surface: AppColors.background,
+        surface: AppColors.card,
+        background: AppColors.background,
+        onPrimary: Colors.white,
       ),
-      textTheme: GoogleFonts.plusJakartaSansTextTheme(),
+      textTheme: GoogleFonts.plusJakartaSansTextTheme().apply(
+        bodyColor: AppColors.textDark,
+        displayColor: AppColors.textDark,
+      ),
       appBarTheme: const AppBarTheme(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        centerTitle: true,
+        backgroundColor: AppColors.card,
+        elevation: 1,
+        centerTitle: false,
         iconTheme: IconThemeData(color: AppColors.textDark),
+        titleTextStyle: TextStyle(
+          color: AppColors.textDark,
+          fontSize: 16,
+          fontWeight: FontWeight.w800,
+        ),
       ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.inputFill,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: 16,
+          vertical: 15,
+        ),
         hintStyle: GoogleFonts.plusJakartaSans(
           color: AppColors.textMuted,
           fontSize: 14,
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border, width: 1.2),
+          borderSide: const BorderSide(color: AppColors.border, width: 1.0),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.borderFocus, width: 1.8),
+          borderSide: const BorderSide(
+            color: AppColors.borderFocus,
+            width: 1.6,
+          ),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.2),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.0),
         ),
         focusedErrorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.error, width: 1.8),
+          borderSide: const BorderSide(color: AppColors.error, width: 1.6),
         ),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
           foregroundColor: Colors.white,
-          elevation: 3,
-          shadowColor: const Color(0x66FF6600),
-          minimumSize: const Size(double.infinity, 52),
+          elevation: 2,
+          shadowColor: const Color(0x220B63D6),
+          minimumSize: const Size(double.infinity, 48),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
+            borderRadius: BorderRadius.circular(12),
           ),
           textStyle: GoogleFonts.plusJakartaSans(
-            fontSize: 16,
+            fontSize: 15,
             fontWeight: FontWeight.w700,
           ),
         ),
       ),
+      // Keep default cardTheme to avoid SDK compatibility differences
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
         contentTextStyle: GoogleFonts.plusJakartaSans(
           fontSize: 13,
           fontWeight: FontWeight.w600,

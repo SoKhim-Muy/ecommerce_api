@@ -12,10 +12,12 @@ class PaymentResource extends JsonResource
         return [
             'id' => $this->id,
             'order_id' => $this->order_id,
-            'method' => $this->method,
+            'payment_method' => $this->payment_method,
+            'transaction_reference' => $this->transaction_reference,
             'status' => $this->status,
             'amount' => (float) $this->amount,
-            'reference' => $this->reference,
+            'paid_at' => $this->paid_at?->toISOString(),
+            'payment_details' => $this->payment_details ?? [],
         ];
     }
 }

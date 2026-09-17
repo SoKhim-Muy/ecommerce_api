@@ -13,11 +13,7 @@ class ProductDetailScreen extends StatefulWidget {
   final ProductModel? product;
   final int? productId;
 
-  const ProductDetailScreen({
-    super.key,
-    this.product,
-    this.productId,
-  });
+  const ProductDetailScreen({super.key, this.product, this.productId});
 
   @override
   State<ProductDetailScreen> createState() => _ProductDetailScreenState();
@@ -51,18 +47,34 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     {'name': 'Starlight Gold', 'color': const Color(0xFFFDE68A)},
   ];
 
-  final List<String> _storageOptions = [
-    '512GB SSD',
-    '1TB SSD',
-    '2TB SSD',
-  ];
+  final List<String> _storageOptions = ['512GB SSD', '1TB SSD', '2TB SSD'];
 
   final List<Map<String, dynamic>> _keyFeatures = [
-    {'icon': Icons.memory_rounded, 'title': 'M3 Pro Chip', 'subtitle': '11-core CPU'},
-    {'icon': Icons.developer_board_rounded, 'title': '16GB', 'subtitle': 'Unified RAM'},
-    {'icon': Icons.storage_rounded, 'title': '512GB', 'subtitle': 'SSD Storage'},
-    {'icon': Icons.laptop_chromebook_rounded, 'title': '14.2-inch', 'subtitle': 'Liquid Retina XDR'},
-    {'icon': Icons.battery_charging_full_rounded, 'title': 'Up to 18 hrs', 'subtitle': 'Battery Life'},
+    {
+      'icon': Icons.memory_rounded,
+      'title': 'M3 Pro Chip',
+      'subtitle': '11-core CPU',
+    },
+    {
+      'icon': Icons.developer_board_rounded,
+      'title': '16GB',
+      'subtitle': 'Unified RAM',
+    },
+    {
+      'icon': Icons.storage_rounded,
+      'title': '512GB',
+      'subtitle': 'SSD Storage',
+    },
+    {
+      'icon': Icons.laptop_chromebook_rounded,
+      'title': '14.2-inch',
+      'subtitle': 'Liquid Retina XDR',
+    },
+    {
+      'icon': Icons.battery_charging_full_rounded,
+      'title': 'Up to 18 hrs',
+      'subtitle': 'Battery Life',
+    },
   ];
 
   @override
@@ -78,7 +90,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         id: widget.productId ?? 1,
         name: 'MacBook Pro 14-inch (2023)',
         slug: 'macbook-pro-14-inch',
-        description: 'Supercharged by M3 Pro or M3 Max chips, MacBook Pro delivers extreme performance for demanding workflows and pro apps. With up to 18 hours of battery life and a stunning Liquid Retina XDR display, it is built for pros on the go.',
+        description:
+            'Supercharged by M3 Pro or M3 Max chips, MacBook Pro delivers extreme performance for demanding workflows and pro apps. With up to 18 hours of battery life and a stunning Liquid Retina XDR display, it is built for pros on the go.',
         price: 1299.00,
         discountPrice: 1499.00,
         stock: 45,
@@ -127,7 +140,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       SnackBar(
         content: Row(
           children: [
-            Icon(success ? Icons.check_circle : Icons.info_outline, color: Colors.white, size: 20),
+            Icon(
+              success ? Icons.check_circle : Icons.info_outline,
+              color: Colors.white,
+              size: 20,
+            ),
             const SizedBox(width: 10),
             Expanded(
               child: Text(
@@ -163,7 +180,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+          ? const Center(
+              child: CircularProgressIndicator(color: AppColors.primary),
+            )
           : Stack(
               children: [
                 // Scrollable Content Body
@@ -270,9 +289,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               Row(
                 children: [
                   _buildFloatingCircleBtn(
-                    icon: _isWishlisted ? Icons.favorite_rounded : Icons.favorite_border_rounded,
-                    iconColor: _isWishlisted ? const Color(0xFFEF4444) : const Color(0xFF1E293B),
-                    onPressed: () => setState(() => _isWishlisted = !_isWishlisted),
+                    icon: _isWishlisted
+                        ? Icons.favorite_rounded
+                        : Icons.favorite_border_rounded,
+                    iconColor: _isWishlisted
+                        ? const Color(0xFFEF4444)
+                        : const Color(0xFF1E293B),
+                    onPressed: () =>
+                        setState(() => _isWishlisted = !_isWishlisted),
                   ),
                   const SizedBox(width: 10),
                   Stack(
@@ -283,14 +307,16 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const CartScreen(showBackButton: true),
+                              builder: (context) =>
+                                  const CartScreen(showBackButton: true),
                             ),
                           );
                         },
                       ),
                       Consumer<CartProvider>(
                         builder: (context, cart, _) {
-                          if (cart.itemCount <= 0) return const SizedBox.shrink();
+                          if (cart.itemCount <= 0)
+                            return const SizedBox.shrink();
                           return Positioned(
                             right: 0,
                             top: 0,
@@ -300,7 +326,10 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                                 color: AppColors.primary,
                                 shape: BoxShape.circle,
                               ),
-                              constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                              constraints: const BoxConstraints(
+                                minWidth: 16,
+                                minHeight: 16,
+                              ),
                               child: Center(
                                 child: Text(
                                   '${cart.itemCount}',
@@ -340,7 +369,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
         shape: BoxShape.circle,
         border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: const [
-          BoxShadow(color: Color(0x14000000), blurRadius: 6, offset: Offset(0, 2)),
+          BoxShadow(
+            color: Color(0x14000000),
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          ),
         ],
       ),
       child: IconButton(
@@ -369,7 +402,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   _galleryImages[index],
                   fit: BoxFit.contain,
                   errorBuilder: (context, error, stackTrace) => const Center(
-                    child: Icon(Icons.laptop_mac_rounded, size: 100, color: Colors.grey),
+                    child: Icon(
+                      Icons.laptop_mac_rounded,
+                      size: 100,
+                      color: Colors.grey,
+                    ),
                   ),
                 ),
               );
@@ -426,7 +463,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   // 2. Product Title, Rating, Prices
   Widget _buildProductInfoSection() {
     final double price = _currentProduct.price;
-    final double? oldPrice = _currentProduct.discountPrice ?? (price > 0 ? price * 1.15 : null);
+    final double? oldPrice =
+        _currentProduct.discountPrice ?? (price > 0 ? price * 1.15 : null);
     final String discountStr = _currentProduct.discountPercent != null
         ? '-${_currentProduct.discountPercent}%'
         : '-13%';
@@ -473,10 +511,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               IconButton(
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Product link copied!'), behavior: SnackBarBehavior.floating),
+                    const SnackBar(
+                      content: Text('Product link copied!'),
+                      behavior: SnackBarBehavior.floating,
+                    ),
                   );
                 },
-                icon: const Icon(Icons.share_outlined, size: 20, color: Color(0xFF64748B)),
+                icon: const Icon(
+                  Icons.share_outlined,
+                  size: 20,
+                  color: Color(0xFF64748B),
+                ),
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
               ),
@@ -487,7 +532,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
           // Subtitle / Specs
           Text(
-            _currentProduct.description?.split('.').first ?? 'M3 Pro Chip, 16GB RAM, 512GB SSD',
+            _currentProduct.description?.split('.').first ??
+                'M3 Pro Chip, 16GB RAM, 512GB SSD',
             style: GoogleFonts.plusJakartaSans(
               fontSize: 13,
               fontWeight: FontWeight.w500,
@@ -500,7 +546,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           // Rating & Social Proof
           Row(
             children: [
-              const Icon(Icons.star_rounded, size: 16, color: Color(0xFFF59E0B)),
+              const Icon(
+                Icons.star_rounded,
+                size: 16,
+                color: Color(0xFFF59E0B),
+              ),
               const SizedBox(width: 3),
               Text(
                 _currentProduct.rating.toStringAsFixed(1),
@@ -596,7 +646,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           children: [
             Row(
               children: [
-                const Icon(Icons.local_shipping_outlined, size: 16, color: Color(0xFF16A34A)),
+                const Icon(
+                  Icons.local_shipping_outlined,
+                  size: 16,
+                  color: Color(0xFF16A34A),
+                ),
                 const SizedBox(width: 6),
                 Text(
                   'Free Shipping',
@@ -611,7 +665,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             Container(width: 1, height: 16, color: const Color(0xFF86EFAC)),
             Row(
               children: [
-                const Icon(Icons.verified_user_outlined, size: 16, color: Color(0xFF16A34A)),
+                const Icon(
+                  Icons.verified_user_outlined,
+                  size: 16,
+                  color: Color(0xFF16A34A),
+                ),
                 const SizedBox(width: 6),
                 Text(
                   '1 Year Warranty',
@@ -705,12 +763,19 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 onTap: () => setState(() => _selectedStorageIndex = idx),
                 child: Container(
                   margin: const EdgeInsets.only(right: 10),
-                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
                   decoration: BoxDecoration(
-                    color: isSel ? const Color(0xFFFFF6F0) : const Color(0xFFF8FAFC),
+                    color: isSel
+                        ? const Color(0xFFFFF6F0)
+                        : const Color(0xFFF8FAFC),
                     borderRadius: BorderRadius.circular(10),
                     border: Border.all(
-                      color: isSel ? AppColors.primary : const Color(0xFFE2E8F0),
+                      color: isSel
+                          ? AppColors.primary
+                          : const Color(0xFFE2E8F0),
                       width: isSel ? 1.4 : 1,
                     ),
                   ),
@@ -719,7 +784,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 12,
                       fontWeight: isSel ? FontWeight.w800 : FontWeight.w600,
-                      color: isSel ? AppColors.primary : const Color(0xFF334155),
+                      color: isSel
+                          ? AppColors.primary
+                          : const Color(0xFF334155),
                     ),
                   ),
                 ),
@@ -757,8 +824,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   onPressed: () {
                     if (_quantity > 1) setState(() => _quantity--);
                   },
-                  icon: const Icon(Icons.remove_rounded, size: 16, color: Color(0xFF64748B)),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  icon: const Icon(
+                    Icons.remove_rounded,
+                    size: 16,
+                    color: Color(0xFF64748B),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   constraints: const BoxConstraints(),
                 ),
                 Padding(
@@ -774,8 +848,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 ),
                 IconButton(
                   onPressed: () => setState(() => _quantity++),
-                  icon: const Icon(Icons.add_rounded, size: 16, color: Color(0xFF64748B)),
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                  icon: const Icon(
+                    Icons.add_rounded,
+                    size: 16,
+                    color: Color(0xFF64748B),
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 4,
+                  ),
                   constraints: const BoxConstraints(),
                 ),
               ],
@@ -813,7 +894,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       color: AppColors.primary,
                     ),
                   ),
-                  const Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.primary),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
                 ],
               ),
             ],
@@ -841,7 +926,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(feat['icon'] as IconData, size: 20, color: const Color(0xFF475569)),
+                    Icon(
+                      feat['icon'] as IconData,
+                      size: 20,
+                      color: const Color(0xFF475569),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       feat['title'],
@@ -875,7 +964,8 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
 
   // 8. Description Section
   Widget _buildDescriptionSection() {
-    final desc = _currentProduct.description ??
+    final desc =
+        _currentProduct.description ??
         'Supercharged by M3 Pro or M3 Max chips, MacBook Pro delivers extreme performance for demanding workflows and pro apps. With up to 18 hours of battery life and a stunning Liquid Retina XDR display, it is built for pros on the go.';
 
     return Padding(
@@ -895,7 +985,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           Text(
             desc,
             maxLines: _isDescriptionExpanded ? null : 3,
-            overflow: _isDescriptionExpanded ? TextOverflow.visible : TextOverflow.ellipsis,
+            overflow: _isDescriptionExpanded
+                ? TextOverflow.visible
+                : TextOverflow.ellipsis,
             style: GoogleFonts.plusJakartaSans(
               fontSize: 12.5,
               fontWeight: FontWeight.w400,
@@ -904,7 +996,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
             ),
           ),
           GestureDetector(
-            onTap: () => setState(() => _isDescriptionExpanded = !_isDescriptionExpanded),
+            onTap: () => setState(
+              () => _isDescriptionExpanded = !_isDescriptionExpanded,
+            ),
             child: Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
@@ -950,7 +1044,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       color: AppColors.primary,
                     ),
                   ),
-                  const Icon(Icons.chevron_right_rounded, size: 16, color: AppColors.primary),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 16,
+                    color: AppColors.primary,
+                  ),
                 ],
               ),
             ],
@@ -974,7 +1072,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   Row(
                     children: List.generate(
                       5,
-                      (_) => const Icon(Icons.star_rounded, size: 14, color: Color(0xFFF59E0B)),
+                      (_) => const Icon(
+                        Icons.star_rounded,
+                        size: 14,
+                        color: Color(0xFFF59E0B),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -1012,7 +1114,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(12),
                   image: const DecorationImage(
-                    image: NetworkImage('https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200&auto=format&fit=crop&q=80'),
+                    image: NetworkImage(
+                      'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=200&auto=format&fit=crop&q=80',
+                    ),
                     fit: BoxFit.cover,
                   ),
                 ),
@@ -1020,7 +1124,11 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                   child: CircleAvatar(
                     radius: 14,
                     backgroundColor: Color(0x99000000),
-                    child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 18),
+                    child: Icon(
+                      Icons.play_arrow_rounded,
+                      color: Colors.white,
+                      size: 18,
+                    ),
                   ),
                 ),
               ),
@@ -1036,7 +1144,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       padding: const EdgeInsets.symmetric(vertical: 1.5),
       child: Row(
         children: [
-          Text('$stars ★', style: const TextStyle(fontSize: 9.5, color: Color(0xFF64748B), fontWeight: FontWeight.bold)),
+          Text(
+            '$stars ★',
+            style: const TextStyle(
+              fontSize: 9.5,
+              color: Color(0xFF64748B),
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(width: 6),
           Expanded(
             child: ClipRRect(
@@ -1045,12 +1160,17 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                 value: progress,
                 minHeight: 5,
                 backgroundColor: const Color(0xFFF1F5F9),
-                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFF59E0B)),
+                valueColor: const AlwaysStoppedAnimation<Color>(
+                  Color(0xFFF59E0B),
+                ),
               ),
             ),
           ),
           const SizedBox(width: 6),
-          Text('$count', style: const TextStyle(fontSize: 9.5, color: Color(0xFF94A3B8))),
+          Text(
+            '$count',
+            style: const TextStyle(fontSize: 9.5, color: Color(0xFF94A3B8)),
+          ),
         ],
       ),
     );
@@ -1061,9 +1181,15 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        border: const Border(top: BorderSide(color: Color(0xFFE2E8F0), width: 1)),
+        border: const Border(
+          top: BorderSide(color: Color(0xFFE2E8F0), width: 1),
+        ),
         boxShadow: const [
-          BoxShadow(color: Color(0x0A000000), blurRadius: 10, offset: Offset(0, -4)),
+          BoxShadow(
+            color: Color(0x0A000000),
+            blurRadius: 10,
+            offset: Offset(0, -4),
+          ),
         ],
       ),
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
@@ -1076,12 +1202,18 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               style: OutlinedButton.styleFrom(
                 minimumSize: const Size(double.infinity, 48),
                 side: const BorderSide(color: AppColors.primary, width: 1.4),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Icon(Icons.shopping_cart_outlined, size: 18, color: AppColors.primary),
+                  const Icon(
+                    Icons.shopping_cart_outlined,
+                    size: 18,
+                    color: AppColors.primary,
+                  ),
                   const SizedBox(width: 6),
                   Text(
                     'Add to Cart',
@@ -1110,7 +1242,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                     builder: (context) => CheckoutScreen(
                       subtotal: _currentProduct.price * _quantity,
                       discount: _currentProduct.discountPrice != null
-                          ? (_currentProduct.discountPrice! - _currentProduct.price) * _quantity
+                          ? (_currentProduct.discountPrice! -
+                                    _currentProduct.price) *
+                                _quantity
                           : 50.00,
                       couponCode: 'DIRECTBUY',
                       totalItems: _quantity,
@@ -1121,7 +1255,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 minimumSize: const Size(double.infinity, 48),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
                 elevation: 2,
                 shadowColor: const Color(0x66FF6600),
               ),

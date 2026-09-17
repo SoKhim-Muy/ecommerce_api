@@ -32,7 +32,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.grid_view_rounded,
       'emoji': '✨',
       'itemsCount': '1,450 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 1,
@@ -40,7 +41,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.phone_iphone_rounded,
       'emoji': '📱',
       'itemsCount': '245 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 2,
@@ -48,7 +50,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.laptop_mac_rounded,
       'emoji': '💻',
       'itemsCount': '128 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 3,
@@ -56,7 +59,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.checkroom_rounded,
       'emoji': '👗',
       'itemsCount': '362 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 4,
@@ -64,7 +68,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.snowshoeing_rounded,
       'emoji': '👟',
       'itemsCount': '158 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 5,
@@ -72,7 +77,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.brush_rounded,
       'emoji': '💄',
       'itemsCount': '214 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 6,
@@ -80,7 +86,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.chair_rounded,
       'emoji': '🛋️',
       'itemsCount': '276 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 7,
@@ -88,7 +95,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.sports_basketball_rounded,
       'emoji': '🏀',
       'itemsCount': '189 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1517649763962-0c623266ddc0?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 8,
@@ -96,7 +104,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.menu_book_rounded,
       'emoji': '📚',
       'itemsCount': '132 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 9,
@@ -104,7 +113,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.watch_outlined,
       'emoji': '👜',
       'itemsCount': '95 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 10,
@@ -112,7 +122,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
       'icon': Icons.sports_esports_rounded,
       'emoji': '🎮',
       'itemsCount': '112 Items',
-      'imageUrl': 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&auto=format&fit=crop&q=80',
     },
   ];
 
@@ -155,7 +166,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         'icon': Icons.grid_view_rounded,
         'emoji': '✨',
         'itemsCount': '${_apiCategories.length * 15} Items',
-        'imageUrl': 'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=400&auto=format&fit=crop&q=80',
+        'imageUrl':
+            'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=400&auto=format&fit=crop&q=80',
       });
 
       for (var cat in _apiCategories) {
@@ -164,7 +176,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           orElse: () => {
             'icon': Icons.category_rounded,
             'emoji': '📦',
-            'imageUrl': 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80',
+            'imageUrl':
+                'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80',
           },
         );
 
@@ -173,7 +186,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
           'name': cat.name,
           'icon': match['icon'] ?? Icons.category_rounded,
           'emoji': match['emoji'] ?? '📦',
-          'itemsCount': '${(cat.productsCount != null && cat.productsCount! > 0) ? cat.productsCount : 5} Items',
+          'itemsCount':
+              '${(cat.productsCount != null && cat.productsCount! > 0) ? cat.productsCount : 5} Items',
           'imageUrl': cat.imageUrl ?? match['imageUrl'],
           'model': cat,
         });
@@ -185,13 +199,20 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     // Filter by search query
     final filteredCategories = displayCategories.where((c) {
       if (_searchQuery.isEmpty) return true;
-      return c['name'].toString().toLowerCase().contains(_searchQuery.toLowerCase());
+      return c['name'].toString().toLowerCase().contains(
+        _searchQuery.toLowerCase(),
+      );
     }).toList();
 
     // Filter grid based on active horizontal pill selection
     final gridItems = _selectedCategoryIndex == 0
         ? filteredCategories.where((c) => c['id'] != 0).toList()
-        : filteredCategories.where((c) => c['id'] == displayCategories[_selectedCategoryIndex]['id']).toList();
+        : filteredCategories
+              .where(
+                (c) =>
+                    c['id'] == displayCategories[_selectedCategoryIndex]['id'],
+              )
+              .toList();
 
     return Scaffold(
       backgroundColor: const Color(0xFFFAFAFC),
@@ -215,7 +236,8 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => const CartScreen(showBackButton: true),
+                      builder: (context) =>
+                          const CartScreen(showBackButton: true),
                     ),
                   );
                 },
@@ -237,7 +259,10 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                         color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
-                      constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                      constraints: const BoxConstraints(
+                        minWidth: 16,
+                        minHeight: 16,
+                      ),
                       child: Center(
                         child: Text(
                           '${cart.itemCount}',
@@ -273,18 +298,36 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   borderRadius: BorderRadius.circular(14),
                   border: Border.all(color: const Color(0xFFE2E8F0)),
                   boxShadow: const [
-                    BoxShadow(color: Color(0x04000000), blurRadius: 4, offset: Offset(0, 1)),
+                    BoxShadow(
+                      color: Color(0x04000000),
+                      blurRadius: 4,
+                      offset: Offset(0, 1),
+                    ),
                   ],
                 ),
                 child: TextField(
                   controller: _searchController,
                   onChanged: (val) => setState(() => _searchQuery = val.trim()),
-                  style: GoogleFonts.plusJakartaSans(fontSize: 13.5, color: const Color(0xFF1E293B)),
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 13.5,
+                    color: const Color(0xFF1E293B),
+                  ),
                   decoration: InputDecoration(
                     hintText: 'Search categories...',
-                    hintStyle: GoogleFonts.plusJakartaSans(color: const Color(0xFF94A3B8), fontSize: 13.5),
-                    prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF94A3B8), size: 20),
-                    suffixIcon: const Icon(Icons.tune_rounded, color: Color(0xFF64748B), size: 18),
+                    hintStyle: GoogleFonts.plusJakartaSans(
+                      color: const Color(0xFF94A3B8),
+                      fontSize: 13.5,
+                    ),
+                    prefixIcon: const Icon(
+                      Icons.search_rounded,
+                      color: Color(0xFF94A3B8),
+                      size: 20,
+                    ),
+                    suffixIcon: const Icon(
+                      Icons.tune_rounded,
+                      color: Color(0xFF64748B),
+                      size: 18,
+                    ),
                     border: InputBorder.none,
                     contentPadding: const EdgeInsets.symmetric(vertical: 14),
                   ),
@@ -300,23 +343,30 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
             // 3. 2-Column Full Width Category Cards Grid
             Expanded(
               child: _isLoading
-                  ? const Center(child: CircularProgressIndicator(color: AppColors.primary))
+                  ? const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColors.primary,
+                      ),
+                    )
                   : gridItems.isEmpty
-                      ? _buildEmptyView()
-                      : GridView.builder(
-                          physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  ? _buildEmptyView()
+                  : GridView.builder(
+                      physics: const AlwaysScrollableScrollPhysics(
+                        parent: BouncingScrollPhysics(),
+                      ),
+                      padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
                             crossAxisSpacing: 14,
                             mainAxisSpacing: 14,
                             childAspectRatio: 0.82,
                           ),
-                          itemCount: gridItems.length,
-                          itemBuilder: (context, index) {
-                            return _buildCategoryCard(gridItems[index]);
-                          },
-                        ),
+                      itemCount: gridItems.length,
+                      itemBuilder: (context, index) {
+                        return _buildCategoryCard(gridItems[index]);
+                      },
+                    ),
             ),
           ],
         ),
@@ -348,7 +398,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 color: isSelected ? AppColors.primary : Colors.white,
                 borderRadius: BorderRadius.circular(24),
                 border: Border.all(
-                  color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
+                  color: isSelected
+                      ? AppColors.primary
+                      : const Color(0xFFE2E8F0),
                   width: 1.2,
                 ),
                 boxShadow: isSelected
@@ -379,8 +431,12 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                     cat['name'],
                     style: GoogleFonts.plusJakartaSans(
                       fontSize: 12.5,
-                      fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                      color: isSelected ? Colors.white : const Color(0xFF475569),
+                      fontWeight: isSelected
+                          ? FontWeight.w800
+                          : FontWeight.w600,
+                      color: isSelected
+                          ? Colors.white
+                          : const Color(0xFF475569),
                     ),
                   ),
                 ],
@@ -404,7 +460,14 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
             id: item['id'] as int,
             name: item['name'] as String,
             slug: (item['name'] as String).toLowerCase().replaceAll(' ', '-'),
-            productsCount: int.tryParse(item['itemsCount'].toString().replaceAll(RegExp(r'[^0-9]'), '')) ?? 5,
+            productsCount:
+                int.tryParse(
+                  item['itemsCount'].toString().replaceAll(
+                    RegExp(r'[^0-9]'),
+                    '',
+                  ),
+                ) ??
+                5,
             image: item['imageUrl'],
           );
         }
@@ -445,12 +508,19 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                   borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
                 ),
                 child: ClipRRect(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(15),
+                  ),
                   child: Image.network(
-                    item['imageUrl'] ?? 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80',
+                    item['imageUrl'] ??
+                        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&auto=format&fit=crop&q=80',
                     fit: BoxFit.cover,
                     errorBuilder: (context, error, stackTrace) => Center(
-                      child: Icon(item['icon'] as IconData? ?? Icons.category_rounded, size: 44, color: AppColors.primaryLight),
+                      child: Icon(
+                        item['icon'] as IconData? ?? Icons.category_rounded,
+                        size: 44,
+                        color: AppColors.primaryLight,
+                      ),
                     ),
                   ),
                 ),
@@ -499,7 +569,11 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.search_off_rounded, size: 64, color: Color(0xFFCBD5E1)),
+            const Icon(
+              Icons.search_off_rounded,
+              size: 64,
+              color: Color(0xFFCBD5E1),
+            ),
             const SizedBox(height: 14),
             Text(
               'No Categories Found',

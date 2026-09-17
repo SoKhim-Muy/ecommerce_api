@@ -19,27 +19,34 @@ class AuthController extends Controller
     use ApiResponse;
 
     /**
-     * Helper response method to prevent undefined method errors
+     * Helper response method to keep the auth API consistent with the rest of the project.
      */
-    protected function success($data = null, string $message = 'Success', int $code = 200): JsonResponse
+    protected function success($data = [], string $message = 'Success', int $status = 200): JsonResponse
     {
         return response()->json([
-            'status' => true,
+            'success' => true,
             'message' => $message,
             'data' => $data,
-        ], $code);
+            'meta' => [],
+        ], $status);
     }
 
     /**
-     * Helper error response method
+     * Helper error response method.
      */
-    protected function error(string $message = 'Error', int $code = 400, $data = null): JsonResponse
+    protected function error($message = 'Error', $errors = [], $status = 400): JsonResponse
     {
+        if (is_int($errors) || (is_string($errors) && ctype_digit($errors))) {
+            $status = (int) $errors;
+            $errors = [];
+        }
+
         return response()->json([
-            'status' => false,
+            'success' => false,
             'message' => $message,
-            'data' => $data,
-        ], $code);
+            'errors' => $errors,
+            'data' => null,
+        ], $status);
     }
 
     public function register(RegisterRequest $request): JsonResponse

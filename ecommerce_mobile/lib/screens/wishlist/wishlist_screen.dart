@@ -11,10 +11,7 @@ import '../products/product_detail_screen.dart';
 class WishlistScreen extends StatefulWidget {
   final bool showBackButton;
 
-  const WishlistScreen({
-    super.key,
-    this.showBackButton = false,
-  });
+  const WishlistScreen({super.key, this.showBackButton = false});
 
   @override
   State<WishlistScreen> createState() => _WishlistScreenState();
@@ -46,7 +43,8 @@ class _WishlistScreenState extends State<WishlistScreen> {
       'price': 1299.00,
       'rating': 4.8,
       'reviews': 125,
-      'imageUrl': 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 102,
@@ -56,7 +54,8 @@ class _WishlistScreenState extends State<WishlistScreen> {
       'price': 249.00,
       'rating': 4.7,
       'reviews': 89,
-      'imageUrl': 'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 103,
@@ -66,7 +65,8 @@ class _WishlistScreenState extends State<WishlistScreen> {
       'price': 429.00,
       'rating': 4.6,
       'reviews': 76,
-      'imageUrl': 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 104,
@@ -76,7 +76,8 @@ class _WishlistScreenState extends State<WishlistScreen> {
       'price': 159.00,
       'rating': 4.6,
       'reviews': 64,
-      'imageUrl': 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 105,
@@ -86,7 +87,8 @@ class _WishlistScreenState extends State<WishlistScreen> {
       'price': 199.00,
       'rating': 4.6,
       'reviews': 48,
-      'imageUrl': 'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 106,
@@ -96,7 +98,8 @@ class _WishlistScreenState extends State<WishlistScreen> {
       'price': 129.00,
       'rating': 4.8,
       'reviews': 37,
-      'imageUrl': 'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1541643600914-78b084683601?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 107,
@@ -106,7 +109,8 @@ class _WishlistScreenState extends State<WishlistScreen> {
       'price': 289.00,
       'rating': 4.9,
       'reviews': 52,
-      'imageUrl': 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=400&auto=format&fit=crop&q=80',
     },
     {
       'id': 108,
@@ -116,7 +120,8 @@ class _WishlistScreenState extends State<WishlistScreen> {
       'price': 89.00,
       'rating': 4.7,
       'reviews': 41,
-      'imageUrl': 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&auto=format&fit=crop&q=80',
+      'imageUrl':
+          'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&auto=format&fit=crop&q=80',
     },
   ];
 
@@ -196,7 +201,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
             ScaffoldMessenger.of(context).hideCurrentSnackBar();
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const CartScreen(showBackButton: true)),
+              MaterialPageRoute(
+                builder: (context) => const CartScreen(showBackButton: true),
+              ),
             );
           },
         ),
@@ -247,7 +254,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
             ScaffoldMessenger.of(context).hideCurrentSnackBar();
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (context) => const CartScreen(showBackButton: true)),
+              MaterialPageRoute(
+                builder: (context) => const CartScreen(showBackButton: true),
+              ),
             );
           },
         ),
@@ -256,13 +265,6 @@ class _WishlistScreenState extends State<WishlistScreen> {
   }
 
   void _showSortBottomSheet() {
-    final options = [
-      'Recently Added',
-      'Price: Low to High',
-      'Price: High to Low',
-      'Customer Rating',
-    ];
-
     showModalBottomSheet(
       context: context,
       shape: const RoundedRectangleBorder(
@@ -270,57 +272,81 @@ class _WishlistScreenState extends State<WishlistScreen> {
       ),
       backgroundColor: Colors.white,
       builder: (context) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 40,
-                  height: 4,
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFE2E8F0),
-                    borderRadius: BorderRadius.circular(2),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  'Sort Wishlist',
-                  style: GoogleFonts.plusJakartaSans(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w800,
-                    color: const Color(0xFF111827),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                ...options.map((opt) {
-                  final isSel = _selectedSort == opt;
-                  return ListTile(
-                    title: Text(
-                      opt,
-                      style: GoogleFonts.plusJakartaSans(
-                        fontWeight: isSel ? FontWeight.w800 : FontWeight.w500,
-                        color: isSel ? AppColors.primary : const Color(0xFF334155),
-                      ),
-                    ),
-                    trailing: isSel ? const Icon(Icons.check_rounded, color: AppColors.primary) : null,
-                    onTap: () {
-                      setState(() {
-                        _selectedSort = opt;
-                        if (opt == 'Price: Low to High') {
-                          _wishlistItems.sort((a, b) => (a['price'] as double).compareTo(b['price'] as double));
-                        } else if (opt == 'Price: High to Low') {
-                          _wishlistItems.sort((a, b) => (b['price'] as double).compareTo(a['price'] as double));
-                        } else if (opt == 'Customer Rating') {
-                          _wishlistItems.sort((a, b) => (b['rating'] as double).compareTo(a['rating'] as double));
-                        }
-                      });
-                      Navigator.pop(context);
-                    },
+        final options = [
+          'Recently Added',
+          'Price: Low to High',
+          'Price: High to Low',
+          'Customer Rating',
+        ];
+
+        final tiles = options.map((opt) {
+          final isSel = _selectedSort == opt;
+          return ListTile(
+            title: Text(
+              opt,
+              style: GoogleFonts.plusJakartaSans(
+                fontWeight: isSel ? FontWeight.w800 : FontWeight.w500,
+                color: isSel ? AppColors.primary : const Color(0xFF334155),
+              ),
+            ),
+            trailing: isSel
+                ? const Icon(Icons.check_rounded, color: AppColors.primary)
+                : null,
+            onTap: () {
+              setState(() {
+                _selectedSort = opt;
+                if (opt == 'Price: Low to High') {
+                  _wishlistItems.sort(
+                    (a, b) =>
+                        (a['price'] as double).compareTo(b['price'] as double),
                   );
-                }),
-              ],
+                } else if (opt == 'Price: High to Low') {
+                  _wishlistItems.sort(
+                    (a, b) =>
+                        (b['price'] as double).compareTo(a['price'] as double),
+                  );
+                } else if (opt == 'Customer Rating') {
+                  _wishlistItems.sort(
+                    (a, b) => (b['rating'] as double).compareTo(
+                      a['rating'] as double,
+                    ),
+                  );
+                }
+              });
+              Navigator.pop(context);
+            },
+          );
+        }).toList();
+
+        return Material(
+          color: Colors.white,
+          child: SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFE2E8F0),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Sort Wishlist',
+                    style: GoogleFonts.plusJakartaSans(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w800,
+                      color: const Color(0xFF111827),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  ...tiles,
+                ],
+              ),
             ),
           ),
         );
@@ -332,7 +358,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
   Widget build(BuildContext context) {
     final filteredItems = _wishlistItems.where((item) {
       if (_selectedCategory != 'All') {
-        if (!item['category'].toString().toLowerCase().contains(_selectedCategory.toLowerCase())) {
+        if (!item['category'].toString().toLowerCase().contains(
+          _selectedCategory.toLowerCase(),
+        )) {
           return false;
         }
       }
@@ -350,15 +378,23 @@ class _WishlistScreenState extends State<WishlistScreen> {
         leading: widget.showBackButton
             ? IconButton(
                 onPressed: () => Navigator.pop(context),
-                icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 20, color: Color(0xFF1E293B)),
+                icon: const Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  size: 20,
+                  color: Color(0xFF1E293B),
+                ),
               )
             : null,
         title: _isSearching
             ? TextField(
                 controller: _searchController,
                 autofocus: true,
-                onChanged: (val) => setState(() => _searchQuery = val.trim().toLowerCase()),
-                style: GoogleFonts.plusJakartaSans(fontSize: 14, color: const Color(0xFF1E293B)),
+                onChanged: (val) =>
+                    setState(() => _searchQuery = val.trim().toLowerCase()),
+                style: GoogleFonts.plusJakartaSans(
+                  fontSize: 14,
+                  color: const Color(0xFF1E293B),
+                ),
                 decoration: const InputDecoration(
                   hintText: 'Search saved items...',
                   border: InputBorder.none,
@@ -408,10 +444,17 @@ class _WishlistScreenState extends State<WishlistScreen> {
                 onPressed: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const CartScreen(showBackButton: true)),
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          const CartScreen(showBackButton: true),
+                    ),
                   );
                 },
-                icon: const Icon(Icons.shopping_cart_outlined, size: 24, color: Color(0xFF1E293B)),
+                icon: const Icon(
+                  Icons.shopping_cart_outlined,
+                  size: 24,
+                  color: Color(0xFF1E293B),
+                ),
               ),
               Consumer<CartProvider>(
                 builder: (context, cart, _) {
@@ -425,7 +468,10 @@ class _WishlistScreenState extends State<WishlistScreen> {
                         color: AppColors.primary,
                         shape: BoxShape.circle,
                       ),
-                      constraints: const BoxConstraints(minWidth: 16, minHeight: 16),
+                      constraints: const BoxConstraints(
+                        minWidth: 16,
+                        minHeight: 16,
+                      ),
                       child: Center(
                         child: Text(
                           '${cart.itemCount}',
@@ -496,7 +542,11 @@ class _WishlistScreenState extends State<WishlistScreen> {
               shape: BoxShape.circle,
             ),
             child: const Center(
-              child: Icon(Icons.favorite_border_rounded, size: 22, color: Color(0xFFEF4444)),
+              child: Icon(
+                Icons.favorite_border_rounded,
+                size: 22,
+                color: Color(0xFFEF4444),
+              ),
             ),
           ),
 
@@ -534,7 +584,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
             onPressed: _moveAllToCart,
             style: OutlinedButton.styleFrom(
               side: const BorderSide(color: AppColors.primary, width: 1.2),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(10),
+              ),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               backgroundColor: Colors.white,
             ),
@@ -574,7 +626,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
                 color: isSelected ? const Color(0xFFFFF6F0) : Colors.white,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: isSelected ? AppColors.primary : const Color(0xFFE2E8F0),
+                  color: isSelected
+                      ? AppColors.primary
+                      : const Color(0xFFE2E8F0),
                   width: isSelected ? 1.4 : 1,
                 ),
               ),
@@ -583,7 +637,9 @@ class _WishlistScreenState extends State<WishlistScreen> {
                 style: GoogleFonts.plusJakartaSans(
                   fontSize: 11.5,
                   fontWeight: isSelected ? FontWeight.w800 : FontWeight.w600,
-                  color: isSelected ? AppColors.primary : const Color(0xFF475569),
+                  color: isSelected
+                      ? AppColors.primary
+                      : const Color(0xFF475569),
                 ),
               ),
             ),
@@ -618,7 +674,11 @@ class _WishlistScreenState extends State<WishlistScreen> {
                   color: const Color(0xFF1E293B),
                 ),
               ),
-              const Icon(Icons.keyboard_arrow_down_rounded, size: 16, color: Color(0xFF64748B)),
+              const Icon(
+                Icons.keyboard_arrow_down_rounded,
+                size: 16,
+                color: Color(0xFF64748B),
+              ),
             ],
           ),
         ),
@@ -629,7 +689,10 @@ class _WishlistScreenState extends State<WishlistScreen> {
             GestureDetector(
               onTap: () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Select multiple items to delete or move'), behavior: SnackBarBehavior.floating),
+                  const SnackBar(
+                    content: Text('Select multiple items to delete or move'),
+                    behavior: SnackBarBehavior.floating,
+                  ),
                 );
               },
               child: Text(
@@ -648,21 +711,33 @@ class _WishlistScreenState extends State<WishlistScreen> {
                   context: context,
                   builder: (context) => AlertDialog(
                     title: const Text('Clear Wishlist?'),
-                    content: const Text('Are you sure you want to remove all saved items?'),
+                    content: const Text(
+                      'Are you sure you want to remove all saved items?',
+                    ),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cancel')),
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('Cancel'),
+                      ),
                       TextButton(
                         onPressed: () {
                           setState(() => _wishlistItems.clear());
                           Navigator.pop(context);
                         },
-                        child: const Text('Clear All', style: TextStyle(color: Colors.red)),
+                        child: const Text(
+                          'Clear All',
+                          style: TextStyle(color: Colors.red),
+                        ),
                       ),
                     ],
                   ),
                 );
               },
-              child: const Icon(Icons.delete_outline_rounded, size: 18, color: Color(0xFF94A3B8)),
+              child: const Icon(
+                Icons.delete_outline_rounded,
+                size: 18,
+                color: Color(0xFF94A3B8),
+              ),
             ),
           ],
         ),
@@ -707,7 +782,10 @@ class _WishlistScreenState extends State<WishlistScreen> {
                   product: ProductModel(
                     id: item['id'],
                     name: item['name'],
-                    slug: item['name'].toString().toLowerCase().replaceAll(' ', '-'),
+                    slug: item['name'].toString().toLowerCase().replaceAll(
+                      ' ',
+                      '-',
+                    ),
                     description: item['spec'],
                     price: item['price'],
                     stock: 15,
@@ -743,14 +821,23 @@ class _WishlistScreenState extends State<WishlistScreen> {
                       width: double.infinity,
                       decoration: const BoxDecoration(
                         color: Color(0xFFF8FAFC),
-                        borderRadius: BorderRadius.vertical(top: Radius.circular(15)),
+                        borderRadius: BorderRadius.vertical(
+                          top: Radius.circular(15),
+                        ),
                       ),
                       child: ClipRRect(
-                        borderRadius: const BorderRadius.vertical(top: Radius.circular(15)),
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(15),
+                        ),
                         child: Image.network(
                           item['imageUrl'],
                           fit: BoxFit.contain,
-                          errorBuilder: (context, error, stackTrace) => const Icon(Icons.shopping_bag_outlined, size: 40, color: Colors.grey),
+                          errorBuilder: (context, error, stackTrace) =>
+                              const Icon(
+                                Icons.shopping_bag_outlined,
+                                size: 40,
+                                color: Colors.grey,
+                              ),
                         ),
                       ),
                     ),
@@ -770,7 +857,11 @@ class _WishlistScreenState extends State<WishlistScreen> {
                           ],
                         ),
                         child: const Center(
-                          child: Icon(Icons.favorite_rounded, size: 15, color: Color(0xFFEF4444)),
+                          child: Icon(
+                            Icons.favorite_rounded,
+                            size: 15,
+                            color: Color(0xFFEF4444),
+                          ),
                         ),
                       ),
                     ),
@@ -782,7 +873,10 @@ class _WishlistScreenState extends State<WishlistScreen> {
                       child: GestureDetector(
                         onTap: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(content: Text('Options for ${item['name']}'), behavior: SnackBarBehavior.floating),
+                            SnackBar(
+                              content: Text('Options for ${item['name']}'),
+                              behavior: SnackBarBehavior.floating,
+                            ),
                           );
                         },
                         child: Container(
@@ -792,11 +886,18 @@ class _WishlistScreenState extends State<WishlistScreen> {
                             color: Colors.white,
                             shape: BoxShape.circle,
                             boxShadow: [
-                              BoxShadow(color: Color(0x14000000), blurRadius: 4),
+                              BoxShadow(
+                                color: Color(0x14000000),
+                                blurRadius: 4,
+                              ),
                             ],
                           ),
                           child: const Center(
-                            child: Icon(Icons.more_vert_rounded, size: 16, color: Color(0xFF64748B)),
+                            child: Icon(
+                              Icons.more_vert_rounded,
+                              size: 16,
+                              color: Color(0xFF64748B),
+                            ),
                           ),
                         ),
                       ),
@@ -853,7 +954,11 @@ class _WishlistScreenState extends State<WishlistScreen> {
                       // Star Rating
                       Row(
                         children: [
-                          const Icon(Icons.star_rounded, size: 13, color: Color(0xFFF59E0B)),
+                          const Icon(
+                            Icons.star_rounded,
+                            size: 13,
+                            color: Color(0xFFF59E0B),
+                          ),
                           const SizedBox(width: 2),
                           Text(
                             (item['rating'] as double).toStringAsFixed(1),
@@ -888,12 +993,18 @@ class _WishlistScreenState extends State<WishlistScreen> {
                                 decoration: BoxDecoration(
                                   color: const Color(0xFFFFF6F0),
                                   borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: const Color(0xFFFFE0D0)),
+                                  border: Border.all(
+                                    color: const Color(0xFFFFE0D0),
+                                  ),
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
-                                    const Icon(Icons.shopping_cart_outlined, size: 13, color: AppColors.primary),
+                                    const Icon(
+                                      Icons.shopping_cart_outlined,
+                                      size: 13,
+                                      color: AppColors.primary,
+                                    ),
                                     const SizedBox(width: 4),
                                     Text(
                                       'Add to Cart',
@@ -920,10 +1031,16 @@ class _WishlistScreenState extends State<WishlistScreen> {
                               decoration: BoxDecoration(
                                 color: const Color(0xFFF8FAFC),
                                 borderRadius: BorderRadius.circular(8),
-                                border: Border.all(color: const Color(0xFFE2E8F0)),
+                                border: Border.all(
+                                  color: const Color(0xFFE2E8F0),
+                                ),
                               ),
                               child: const Center(
-                                child: Icon(Icons.delete_outline_rounded, size: 15, color: Color(0xFF94A3B8)),
+                                child: Icon(
+                                  Icons.delete_outline_rounded,
+                                  size: 15,
+                                  color: Color(0xFF94A3B8),
+                                ),
                               ),
                             ),
                           ),
@@ -948,7 +1065,11 @@ class _WishlistScreenState extends State<WishlistScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.favorite_border_rounded, size: 72, color: Color(0xFFCBD5E1)),
+            const Icon(
+              Icons.favorite_border_rounded,
+              size: 72,
+              color: Color(0xFFCBD5E1),
+            ),
             const SizedBox(height: 16),
             Text(
               'Your Wishlist is Empty',
